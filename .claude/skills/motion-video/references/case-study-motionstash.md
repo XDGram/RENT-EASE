@@ -292,3 +292,53 @@ from off-screen — it *materialises* (opacity, blur, typing).
 - Exact colour values of 3D scenes (H.264 compression + grading); paper and accent colours were
   sampled directly and are reliable to within a few RGB units.
 - Word timestamps are from automatic transcription (±~0.1 s).
+
+
+## 11. Sound-effect map (measured after separating the voice with Demucs htdemucs)
+
+Method: split the mix into vocals / drums / bass / other; detect onsets on the non-vocal stems;
+read the non-vocal spectrogram. Music and SFX are still mixed together in those stems, so the
+split between "music" and "SFX" below is a judgement from shape and sync with picture.
+
+Music-bed events (part of the track, not separate SFX): tonal stabs ~700 Hz every ~0.5 s from
+0.5–3.2 s; bass pulses accelerating 1.2–2.8 s (riser); everything above ~100 Hz cuts out at 3.75 s
+leaving a descending sub boom until ~5.8 s; full-band "drop" at 6.73 s on the cut to the macro shot;
+steady bassline 10.7–17 s; long fade 18–21 s.
+
+Cue sheet (time · original recreated sound from `scripts/sfx_kit.py` · suggested gain · picture event):
+
+| t (s) | sound | gain | event |
+|---|---|---|---|
+| 0.07 | `tick` | -6 dB | opening letter flicker |
+| 0.57 | `tick` | -8 dB | photo cards reshuffle |
+| 0.68 | `tick` | -10 dB | card swap |
+| 0.85 | `tick` | -8 dB | 'brilliant.' lands |
+| 1.20 | `pulse_riser` | -6 dB | rising bass pulses under 'But brilliant doesn't sell itself' (tunnel) |
+| 3.75 | `sub_drop` | -3 dB | push through the light into the room; everything else cuts out |
+| 4.20 | `whoosh` | -10 dB | room 'develops' from pink bloom |
+| 6.73 | `drop_hit` | -2 dB | hard cut to macro glass-UI shot: the beat drop |
+| 8.41 | `pop` | -6 dB | 'We make it.' scale pop |
+| 8.57 | `tick` | -10 dB | card deck shuffle |
+| 8.68 | `tick` | -10 dB | card deck shuffle |
+| 9.56 | `hit` | -6 dB | hard cut to 'Mean something' echo type |
+| 10.52 | `tick` | -10 dB | footage band slides in |
+| 10.68 | `hit` | -8 dB | cut |
+| 10.80 | `whoosh` | -8 dB | giant 'Because' fast pan |
+| 10.90 | `hit` | -6 dB | 'Because' |
+| 11.02 | `pop` | -8 dB | tile pop |
+| 11.12 | `pop` | -8 dB | tile pop |
+| 11.26 | `pop` | -8 dB | 'people' / tile |
+| 11.52 | `pop` | -8 dB | tile pop |
+| 11.64 | `pop` | -8 dB | tile pop |
+| 11.74 | `pop` | -8 dB | tile pop |
+| 12.02 | `pop` | -6 dB | 'Feature' tiles collapse |
+| 12.16 | `hit` | -12 dB | tiles absorbed into 'Feature.' |
+| 13.70 | `shimmer` | -8 dB | scale-down reveal 'They remember how it felt' |
+| 14.72 | `pop` | -8 dB | eyes appear in fog |
+| 15.55 | `blink` | -6 dB | eyes squint/blink |
+| 15.85 | `whoosh` | -4 dB | whip pan fog -> blue sky |
+| 17.02 | `zip_up` | -8 dB | surprised mouth |
+| 17.16 | `zip_up` | -8 dB | action lines burst |
+| 17.34 | `shimmer` | -8 dB | eyes become the 'o's: logo morph |
+| 17.96 | `type` | -8 dB | 'Studio' types |
+| 18.12 | `type` | -8 dB | 'Studio' types |
