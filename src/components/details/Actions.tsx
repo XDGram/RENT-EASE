@@ -183,7 +183,7 @@ export function ApplyModal({ open, onClose, property }: { open: boolean; onClose
           className="grid gap-4 sm:grid-cols-2"
         >
           <div className="rounded-2xl bg-canvas p-4 text-sm sm:col-span-2">
-            <span className="font-medium">{property.title}</span> · {formatPrice(property.price)}/mo · Applying as <span className="font-medium">{profile.name}</span>
+            <span className="font-medium">{property.title}</span> · {formatPrice(property.price)}/yr · Applying as <span className="font-medium">{profile.name}</span>
           </div>
           <div>
             <label className="label" htmlFor="ap-move">Move-in date</label>
@@ -193,8 +193,8 @@ export function ApplyModal({ open, onClose, property }: { open: boolean; onClose
           <div>
             <label className="label" htmlFor="ap-lease">Lease length</label>
             <select id="ap-lease" value={form.leaseMonths} onChange={set("leaseMonths")} className="input">
-              {[6, 12, 18, 24].map((m) => (
-                <option key={m} value={m}>{m} months</option>
+              {[12, 24, 36].map((m) => (
+                <option key={m} value={m}>{m / 12} year{m > 12 ? "s" : ""}</option>
               ))}
             </select>
           </div>

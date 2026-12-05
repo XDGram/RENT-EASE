@@ -96,10 +96,10 @@ export function FindRental() {
             />
             <PillSelect
               icon={Banknote}
-              label="Max price"
+              label="Max rent / year"
               value={max}
               onChange={setMax}
-              options={[150000, 300000, 500000, 1000000, 3000000].map((v) => ({ value: String(v), label: `Up to ${formatNairaShort(v)}` }))}
+              options={[1000000, 3000000, 5000000, 10000000, 30000000].map((v) => ({ value: String(v), label: `Up to ${formatNairaShort(v)}` }))}
             />
             <button onClick={search} className="btn-dark h-full min-h-12 px-7 sm:col-span-2 lg:col-span-1">
               <Search className="h-4 w-4" /> Search

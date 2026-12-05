@@ -16,7 +16,7 @@ export default function TenantsPage() {
 
   return (
     <>
-      <PageHeader title={<>Your <span className="text-muted">tenants</span></>} subtitle="Lease terms, contact details and payment status at a glance." />
+      <PageHeader title={<>Your <span className="text-muted">tenants</span></>} subtitle="Lease terms, contact details and renewal status at a glance." />
       {tenants.length === 0 ? (
         <EmptyState icon={Users} title="No tenants yet" description="Once you approve an applicant and they move in, they'll appear here." />
       ) : (
@@ -50,14 +50,14 @@ export default function TenantsPage() {
                     <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
                   </div>
                   <div className="mt-3 flex justify-between text-sm">
-                    <span className="font-semibold">{formatPrice(t.rent)}/mo</span>
-                    <span className="text-muted">{left} days left</span>
+                    <span className="font-semibold">{formatPrice(t.rent)}/yr</span>
+                    <span className="text-muted">{left > 0 ? `${left} days left` : "Renewal overdue"}</span>
                   </div>
                 </div>
                 <div className="mt-4 flex gap-2">
                   <Link href={`/dashboard/landlord/messages${thread ? `?thread=${thread.id}` : ""}`} className="btn-dark flex-1">Message</Link>
                   {t.paymentStatus !== "Paid" && (
-                    <button onClick={() => toast(`Rent reminder sent to ${t.name}`)} className="btn-ghost flex-1"><Bell className="h-4 w-4" /> Remind</button>
+                    <button onClick={() => toast(`Renewal reminder sent to ${t.name}`)} className="btn-ghost flex-1"><Bell className="h-4 w-4" /> Remind</button>
                   )}
                 </div>
               </article>

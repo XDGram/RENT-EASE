@@ -61,7 +61,7 @@ export default function MyProperties() {
                   </div>
                   <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5" /> {p.neighborhood}, {p.city}</p>
                   <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
-                    <span className="font-semibold text-ink">{formatPrice(p.price)}/mo</span>
+                    <span className="font-semibold text-ink">{formatPrice(p.price)}/yr</span>
                     <span className="flex items-center gap-1"><BedDouble className="h-4 w-4 text-muted" /> {bedLabel(p.bedrooms)}</span>
                     <span className="flex items-center gap-1"><Bath className="h-4 w-4 text-muted" /> {p.bathrooms}</span>
                     <span className="flex items-center gap-1"><Eye className="h-4 w-4 text-muted" /> {(p.views ?? 0).toLocaleString()} views</span>

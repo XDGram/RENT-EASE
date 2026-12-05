@@ -47,7 +47,7 @@ export default function TenantApplications() {
                     <StatusBadge status={a.status} />
                   </div>
                   <p className="mt-1 text-sm text-muted">
-                    {p ? `${p.neighborhood}, ${p.city} · ${formatPrice(p.price)}/mo` : ""} · Move-in {formatDate(a.moveIn)} · {a.leaseMonths} months
+                    {p ? `${p.neighborhood}, ${p.city} · ${formatPrice(p.price)}/yr` : ""} · Move-in {formatDate(a.moveIn)} · {a.leaseMonths / 12}-year lease
                   </p>
                   <p className="mt-3 line-clamp-2 text-sm text-ink-soft">“{a.message}”</p>
                   <ol className="mt-4 flex items-center gap-2">

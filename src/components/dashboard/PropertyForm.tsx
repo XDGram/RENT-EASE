@@ -18,6 +18,7 @@ type FormState = {
   neighborhood: string;
   address: string;
   price: string;
+  serviceCharge: string;
   bedrooms: string;
   bathrooms: string;
   area: string;
@@ -35,6 +36,7 @@ const toForm = (p?: Property): FormState => ({
   neighborhood: p?.neighborhood ?? "",
   address: p?.address ?? "",
   price: p ? String(p.price) : "",
+  serviceCharge: p?.serviceCharge ? String(p.serviceCharge) : "",
   bedrooms: p ? String(p.bedrooms) : "1",
   bathrooms: p ? String(p.bathrooms) : "1",
   area: p ? String(p.area) : "",
@@ -55,7 +57,7 @@ export function PropertyForm({ property }: { property?: Property }) {
   const editing = !!property;
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
-  const input = (k: "title" | "neighborhood" | "address" | "price" | "area") => ({
+  const input = (k: "title" | "neighborhood" | "address" | "price" | "serviceCharge" | "area") => ({
     value: form[k],
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => set(k, e.target.value),
   });
@@ -65,7 +67,7 @@ export function PropertyForm({ property }: { property?: Property }) {
     if (form.title.trim().length < 4) e.title = "Add a descriptive title (4+ characters)";
     if (!form.neighborhood.trim()) e.neighborhood = "Neighborhood is required";
     if (form.address.trim().length < 6) e.address = "Enter the full street address";
-    if (!form.price || Number(form.price) < 10000) e.price = "Enter a monthly rent of at least ₦10,000";
+    if (!form.price || Number(form.price) < 100000) e.price = "Enter an annual rent of at least ₦100,000";
     if (!form.area || Number(form.area) < 10) e.area = "Enter the floor area in m²";
     if (form.description.trim().length < 40) e.description = "Write at least 40 characters so renters know what to expect";
     if (form.images.length === 0) e.images = "Select at least one photo";
@@ -90,6 +92,7 @@ export function PropertyForm({ property }: { property?: Property }) {
       neighborhood: form.neighborhood.trim(),
       address: form.address.trim(),
       price: Number(form.price),
+      serviceCharge: Number(form.serviceCharge) || 0,
       bedrooms: Number(form.bedrooms),
       bathrooms: Number(form.bathrooms),
       area: Number(form.area),
@@ -142,8 +145,8 @@ export function PropertyForm({ property }: { property?: Property }) {
                   </select>
                 </div>
                 <div>
-                  <label className="label" htmlFor="pf-price">Monthly rent (₦)</label>
-                  <input id="pf-price" type="number" min={0} placeholder="350000" className="input" {...input("price")} />
+                  <label className="label" htmlFor="pf-price">Annual rent (₦)</label>
+                  <input id="pf-price" type="number" min={0} placeholder="3500000" className="input" {...input("price")} />
                   {err("price")}
                 </div>
                 <div>
@@ -157,7 +160,11 @@ export function PropertyForm({ property }: { property?: Property }) {
                   <input id="pf-nb" placeholder="e.g. Lekki Phase 1" className="input" {...input("neighborhood")} />
                   {err("neighborhood")}
                 </div>
-                <div className="sm:col-span-2">
+                <div>
+                  <label className="label" htmlFor="pf-sc">Service charge / year (₦, optional)</label>
+                  <input id="pf-sc" type="number" min={0} placeholder="500000" className="input" {...input("serviceCharge")} />
+                </div>
+                <div>
                   <label className="label" htmlFor="pf-addr">Street address</label>
                   <input id="pf-addr" placeholder="12 Admiralty Way, Lekki, Lagos" className="input" {...input("address")} />
                   {err("address")}
@@ -267,7 +274,7 @@ export function PropertyForm({ property }: { property?: Property }) {
             <p className="text-xs text-muted">Preview</p>
             <p className="mt-1 font-semibold">{form.title || "Untitled listing"}</p>
             <p className="text-sm text-muted">{form.neighborhood || "Neighborhood"}, {form.city}</p>
-            <p className="mt-3 text-lg font-semibold">{form.price ? formatPrice(Number(form.price)) : "₦—"} <span className="text-sm font-normal text-muted">/ month</span></p>
+            <p className="mt-3 text-lg font-semibold">{form.price ? formatPrice(Number(form.price)) : "₦—"} <span className="text-sm font-normal text-muted">/ year</span></p>
           </div>
         </div>
         <Panel title="Publishing">

@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, CalendarDays, Download, FileText, Home, Mail, MapPin, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { useStore, getLandlord } from "@/lib/store";
-import { CURRENT_RENTAL_ID, CURRENT_TENANT_ID } from "@/lib/data";
-import { formatPrice } from "@/lib/utils";
+import { CURRENT_RENTAL_ID, CURRENT_TENANT_ID, LEASE } from "@/lib/data";
+import { formatDate, formatPrice } from "@/lib/utils";
 import { PageHeader, Panel } from "@/components/dashboard/ui";
 import { amenityIcon } from "@/components/details/amenityIcons";
 
@@ -21,8 +21,8 @@ export default function RentalPage() {
   if (!p) return <p className="text-muted">No active rental.</p>;
   const landlord = getLandlord(p.landlordId);
   const thread = threads.find((t) => t.propertyId === p.id && t.tenantId === CURRENT_TENANT_ID);
-  const start = new Date("2026-07-01");
-  const end = new Date("2027-06-30");
+  const start = new Date(LEASE.start);
+  const end = new Date(LEASE.end);
   const progress = Math.min(100, Math.max(0, ((Date.now() - start.getTime()) / (end.getTime() - start.getTime())) * 100));
 
   return (
@@ -40,9 +40,9 @@ export default function RentalPage() {
               <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="h-4 w-4" /> {p.address}</p>
               <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
-                  ["Monthly rent", formatPrice(p.price)],
-                  ["Caution fee held", formatPrice(p.price)],
-                  ["Bedrooms", p.bedrooms],
+                  ["Annual rent", formatPrice(p.price)],
+                  ["Caution fee held", formatPrice(p.price * 0.1)],
+                  ["Service charge", `${formatPrice(p.serviceCharge ?? 0)}/yr`],
                   ["Area", `${p.area} m²`],
                 ].map(([k, v]) => (
                   <div key={String(k)} className="rounded-2xl bg-canvas p-4">
@@ -54,12 +54,12 @@ export default function RentalPage() {
               <div className="mt-6">
                 <div className="flex justify-between text-sm">
                   <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-brand" /> Lease term</span>
-                  <span className="text-muted">Jul 1, 2026 → Jun 30, 2027</span>
+                  <span className="text-muted">{formatDate(LEASE.start)} → {formatDate(LEASE.end)}</span>
                 </div>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand">
                   <div className="h-full rounded-full bg-brand" style={{ width: `${progress}%` }} />
                 </div>
-                <p className="mt-2 text-xs text-muted">{Math.round(progress)}% of your lease completed</p>
+                <p className="mt-2 text-xs text-muted">{Math.round(progress)}% of your lease completed · renewal due {formatDate(LEASE.renewal)}</p>
               </div>
             </div>
           </div>

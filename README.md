@@ -1,6 +1,6 @@
 # RentEase — Frontend Prototype
 
-A polished, fully responsive frontend demo of **RentEase**, a Nigerian rental platform connecting landlords with people looking for homes in Lagos, Abuja, Port Harcourt and Ibadan. Prices are in Naira (₦, monthly rent), with Nigerian property types (self-contain, mini flat, flat, terrace, duplex, penthouse) and amenities (24/7 power, borehole water, BQ, prepaid meter…).
+A polished, fully responsive frontend demo of **RentEase**, a Nigerian rental platform connecting landlords with people looking for homes in Lagos, Abuja, Port Harcourt and Ibadan. Rent is in Naira and quoted per year, as it is in Nigeria (from about ₦350k for a self-contain in Ibadan to ₦150M for a Banana Island villa). Each listing shows a move-in cost breakdown: annual rent, plus a refundable 10% caution fee, a 10% agency fee, a 10% legal fee and the service charge. The app uses Nigerian property types (self-contain, mini flat, flat, terrace, duplex, penthouse) and amenities (24/7 power, borehole water, BQ, prepaid meter…).
 Frontend only: no backend, database, auth, payments or third-party services. All data is mock data held in React state and persisted to `localStorage`.
 
 ## Run locally

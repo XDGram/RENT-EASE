@@ -7,7 +7,10 @@ export interface Property {
   neighborhood: string;
   city: string;
   address: string;
+  /** Annual rent in Naira. */
   price: number;
+  /** Annual service charge in Naira (estates and serviced buildings). */
+  serviceCharge?: number;
   type: PropertyType;
   bedrooms: number;
   bathrooms: number;

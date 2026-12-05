@@ -39,7 +39,7 @@ export default function LandlordApplications() {
         <div className="grid gap-4 lg:grid-cols-2">
           {list.map((a) => {
             const p = getProperty(a.propertyId);
-            const ratio = p ? (a.income / p.price).toFixed(1) : "—";
+            const ratio = p ? ((a.income * 12) / p.price).toFixed(1) : "—";
             const open = a.status === "Pending" || a.status === "Under review";
             return (
               <article key={a.id} className="flex flex-col rounded-[26px] border border-line p-5">
@@ -55,9 +55,9 @@ export default function LandlordApplications() {
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
                   <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><Briefcase className="h-4 w-4 text-muted" /><span className="truncate">{a.occupation}</span></div>
-                  <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><Banknote className="h-4 w-4 text-muted" />{formatPrice(a.income)}/mo <span className="text-xs text-muted">({ratio}× rent)</span></div>
+                  <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><Banknote className="h-4 w-4 text-muted" />{formatPrice(a.income)}/mo <span className="text-xs text-muted">(earns {ratio}× the rent)</span></div>
                   <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><CalendarDays className="h-4 w-4 text-muted" />Move-in {formatDate(a.moveIn, { month: "short", day: "numeric" })}</div>
-                  <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><FileText className="h-4 w-4 text-muted" />{a.leaseMonths}-month lease</div>
+                  <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><FileText className="h-4 w-4 text-muted" />{a.leaseMonths / 12}-year lease</div>
                 </dl>
                 <p className="mt-4 flex-1 text-sm text-ink-soft">“{a.message}”</p>
                 <div className="mt-5 flex flex-wrap gap-2">

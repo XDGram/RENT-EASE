@@ -4,16 +4,17 @@ import { useState } from "react";
 import { formatNairaShort, formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
-/** Single-series monthly income bar chart with per-bar hover tooltip. */
+/** Single-series bar chart of money collected per month, with per-bar hover tooltip. */
 export function IncomeChart({ data, height = 220 }: { data: { month: string; amount: number }[]; height?: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.amount));
-  const top = Math.ceil(max / 500000) * 500000;
+  const mag = Math.pow(10, Math.floor(Math.log10(Math.max(max, 1))));
+  const top = Math.ceil(max / (mag / 2)) * (mag / 2);
   const ticks = [0, top / 2, top];
   const current = new Date().getMonth();
 
   return (
-    <figure aria-label="Monthly rental income, last 12 months">
+    <figure aria-label="Rent collected per month in 2026">
       <div className="relative flex gap-3" style={{ height }}>
         {/* y-axis */}
         <div className="flex w-12 flex-col-reverse justify-between pb-6 text-right text-[11px] text-muted">

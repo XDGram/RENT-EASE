@@ -134,7 +134,7 @@ export function Hero() {
                   </p>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="rounded-full bg-sand px-3 py-1.5 text-xs font-semibold">
-                      {formatPrice(current.price)} / mo
+                      {formatPrice(current.price)} / yr
                     </span>
                     <div className="flex items-center gap-1.5">
                       <button

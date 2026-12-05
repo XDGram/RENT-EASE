@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CreditCard, FileText, Heart, MapPin, MessageSquare, Wrench } from "lucide-react";
 import { useStore, getLandlord } from "@/lib/store";
-import { CURRENT_RENTAL_ID, CURRENT_TENANT_ID } from "@/lib/data";
+import { CURRENT_RENTAL_ID, CURRENT_TENANT_ID, LEASE, UPCOMING_BILLS } from "@/lib/data";
 import { formatDate, formatPrice, timeAgo } from "@/lib/utils";
 import { PageHeader, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 
@@ -15,9 +15,8 @@ export default function TenantOverview() {
   const openRequests = maintenance.filter((m) => m.tenantId === CURRENT_TENANT_ID && m.status !== "Resolved");
   const myThreads = threads.filter((t) => t.tenantId === CURRENT_TENANT_ID);
   const unread = myThreads.filter((t) => t.unreadFor === "tenant").length;
-  const now = new Date();
-  const nextDue = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
-  const daysToDue = Math.ceil((nextDue.getTime() - now.getTime()) / 86400000);
+  const daysToRenewal = Math.max(0, Math.ceil((new Date(LEASE.renewal).getTime() - Date.now()) / 86400000));
+  const nextBill = UPCOMING_BILLS.find((b) => !payments.some((p) => p.description === b.description));
 
   return (
     <>
@@ -28,7 +27,7 @@ export default function TenantOverview() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard dark icon={CreditCard} label="Next rent due" value={rental ? formatPrice(rental.price) : "—"} hint={`${formatDate(nextDue.toISOString())} · in ${daysToDue} days`} />
+        <StatCard dark icon={CreditCard} label="Rent renewal" value={rental ? formatPrice(rental.price) : "—"} hint={`Due ${formatDate(LEASE.renewal)} · in ${daysToRenewal} days`} />
         <StatCard icon={Heart} label="Saved apartments" value={saved.length} hint="Across all cities" />
         <StatCard icon={FileText} label="Applications" value={myApps.length} hint={`${myApps.filter((a) => a.status === "Pending" || a.status === "Under review").length} awaiting response`} />
         <StatCard icon={Wrench} label="Open requests" value={openRequests.length} hint="Maintenance & complaints" />
@@ -45,11 +44,11 @@ export default function TenantOverview() {
                 <h3 className="text-lg font-semibold">{rental.title}</h3>
                 <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5" /> {rental.address}</p>
                 <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-2xl bg-canvas p-3"><dt className="text-xs text-muted">Monthly rent</dt><dd className="font-semibold">{formatPrice(rental.price)}</dd></div>
-                  <div className="rounded-2xl bg-canvas p-3"><dt className="text-xs text-muted">Lease ends</dt><dd className="font-semibold">Jun 30, 2027</dd></div>
+                  <div className="rounded-2xl bg-canvas p-3"><dt className="text-xs text-muted">Annual rent</dt><dd className="font-semibold">{formatPrice(rental.price)}</dd></div>
+                  <div className="rounded-2xl bg-canvas p-3"><dt className="text-xs text-muted">Lease ends</dt><dd className="font-semibold">{formatDate(LEASE.end)}</dd></div>
                 </dl>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Link href="/dashboard/tenant/payments" className="btn-brand">Pay rent</Link>
+                  <Link href="/dashboard/tenant/payments" className="btn-brand">{nextBill ? `Pay ${nextBill.description.split(" (")[0].toLowerCase()}` : "Payments"}</Link>
                   <Link href="/dashboard/tenant/maintenance" className="btn-ghost">Report an issue</Link>
                 </div>
               </div>
@@ -112,14 +111,14 @@ export default function TenantOverview() {
                 </div>
               </li>
             ))}
-            {payments.slice(0, 3).map((p) => (
-              <li key={p.id} className="flex items-center gap-3 py-3">
+            {UPCOMING_BILLS.filter((b) => !payments.some((p) => p.description === b.description)).map((b) => (
+              <li key={b.description} className="flex items-center gap-3 py-3">
                 <span className="grid h-10 w-10 place-items-center rounded-2xl bg-canvas text-muted"><CreditCard className="h-4 w-4" /></span>
-                <div className="flex-1">
-                  <p className="text-sm font-medium">{p.description}</p>
-                  <p className="text-xs text-muted">{formatDate(p.date)} · {p.method}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium">{b.description}</p>
+                  <p className="text-xs text-muted">Due {formatDate(b.due)}</p>
                 </div>
-                <span className="text-sm font-semibold">{formatPrice(p.amount)}</span>
+                <span className="text-sm font-semibold">{formatPrice(b.amount)}</span>
               </li>
             ))}
           </ul>

@@ -51,6 +51,15 @@ export function PropertyDetails({ id }: { id: string }) {
     }
   };
 
+  const fee = Math.round(property.price * 0.1);
+  const costs: [string, number][] = [
+    ["Annual rent", property.price],
+    ["Caution fee (refundable, 10%)", fee],
+    ["Agency fee (10%)", fee],
+    ["Legal / agreement fee (10%)", fee],
+    ...(property.serviceCharge ? ([["Service charge (per year)", property.serviceCharge]] as [string, number][]) : []),
+  ];
+
   const facts = [
     { icon: BedDouble, label: "Bedrooms", value: property.bedrooms === 0 ? "Self-con" : property.bedrooms },
     { icon: Bath, label: "Bathrooms", value: property.bathrooms },
@@ -122,11 +131,19 @@ export function PropertyDetails({ id }: { id: string }) {
           </section>
 
           <section className="mt-10 rounded-[28px] bg-canvas p-6 sm:p-8">
-            <h2 className="text-xl font-medium tracking-tight">Lease details</h2>
-            <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
-              <div><dt className="text-muted">Listed</dt><dd className="mt-0.5 font-medium">{formatDate(property.listedAt)}</dd></div>
-              <div><dt className="text-muted">Caution fee (refundable)</dt><dd className="mt-0.5 font-medium">{formatPrice(property.price)}</dd></div>
-              <div><dt className="text-muted">Minimum lease</dt><dd className="mt-0.5 font-medium">12 months</dd></div>
+            <h2 className="text-xl font-medium tracking-tight">Move-in cost breakdown</h2>
+            <p className="mt-1 text-sm text-muted">Rent is paid yearly in advance. Listed {formatDate(property.listedAt)} · minimum lease 1 year.</p>
+            <dl className="mt-5 divide-y divide-line text-sm">
+              {costs.map(([label, value]) => (
+                <div key={label} className="flex items-center justify-between py-2.5">
+                  <dt className="text-ink-soft">{label}</dt>
+                  <dd className="font-medium">{formatPrice(value)}</dd>
+                </div>
+              ))}
+              <div className="flex items-center justify-between pt-3 text-base">
+                <dt className="font-semibold">Total to move in</dt>
+                <dd className="font-semibold">{formatPrice(costs.reduce((t, [, v]) => t + v, 0))}</dd>
+              </div>
             </dl>
           </section>
         </div>
@@ -135,11 +152,14 @@ export function PropertyDetails({ id }: { id: string }) {
           <div className="rounded-[28px] border border-line p-6 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.25)]">
             <p className="text-3xl font-semibold tracking-tight">
               {formatPrice(property.price)}
-              <span className="text-base font-normal text-muted"> / month</span>
+              <span className="text-base font-normal text-muted"> / year</span>
             </p>
             <p className="mt-1 text-sm text-muted">
               {bedLabel(property.bedrooms)} · {property.bathrooms} bath · {property.neighborhood}
             </p>
+            {!!property.serviceCharge && (
+              <p className="mt-2 text-xs text-muted">+ {formatPrice(property.serviceCharge)} service charge / year</p>
+            )}
 
             <div className="mt-6 grid gap-2.5">
               {applied ? (

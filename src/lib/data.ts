@@ -13,21 +13,24 @@ export const img = (id: string, w = 1200) =>
 
 const face = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=faces&w=200&h=200&q=80`;
 
-/** Exterior photos. The first group was photographed in Lagos, Nigeria. */
+/** Exterior photos — all residential buildings photographed in Nigeria. */
 const EXT = {
-  lagosBlock: "photo-1531300365552-da5abe58a725", // Lagos apartment block with balconies
+  lagosBlock: "photo-1531300365552-da5abe58a725", // apartment block with balconies, Lagos
   lagosTower: "photo-1543414347-1c348021f279", // white residential high-rise, Lagos
   lagosEstate: "photo-1561848277-141e09d45928", // colourful estate blocks, Lagos
-  lagosHouse: "photo-1585011191285-8b443579631c", // beige house with palms, Lagos
-  lagosPalms: "photo-1641506796188-513cb099f526", // high-rise behind palm trees, Lagos
-  lagosDuplex: "photo-1643297551340-19d8ad4f20ad", // modern terrace duplex, Lagos
-  modernWood: "photo-1600585154340-be6161a56a0c",
-  whiteVilla: "photo-1613490493576-7fde63acd811",
-  glass: "photo-1512917774080-9991f1c4c750",
-  tower: "photo-1545324418-cc1a3fa10c00",
-  dusk: "photo-1600047509807-ba8f99d2cdde",
-  terrace: "photo-1605276374104-dee2a0ed3cd6",
-  classic: "photo-1564013799919-ab600027ffc6",
+  lagosHouse: "photo-1585011191285-8b443579631c", // house with palms and hedge
+  lagosPalms: "photo-1641506796188-513cb099f526", // high-rise behind palm trees
+  lagosDuplex: "photo-1643297551340-19d8ad4f20ad", // modern terrace duplex
+  estateStreet: "photo-1752622176337-5d9315e2df6e", // gated estate street of terrace duplexes
+  greenTerrace: "photo-1643643704183-f7a8ede67efa", // row of terraces with green roofs
+  whiteColumns: "photo-1643297550841-1386b3a10612", // white detached duplex with columns
+  curvedVilla: "photo-1779487581808-145bfb858e4d", // curved modern villa
+  curvedTower: "photo-1784077289872-b9bada84f028", // residential tower with curved balconies
+  whiteModern: "photo-1779487552425-65861889810b", // modern white estate building
+  sepiaModern: "photo-1779487552783-19fbfa804d03", // modern building with roof terrace
+  estateComplex: "photo-1779487581779-c1161ae174af", // modern estate complex
+  streetBlock: "photo-1628144688607-c373d8e3f31b", // block of flats on a street
+  oldHouse: "photo-1773745230717-85ea9f77245f", // old white house with zinc roof
 };
 
 const INT = {
@@ -42,8 +45,11 @@ const INT = {
   bed1: "photo-1505691938895-1758d7feb511",
   chair: "photo-1586023492125-27b2c045efd7",
   lounge: "photo-1554995207-c18c203602cb",
-  kitchen1: "photo-1507089947368-19c1da9775ae",
-  kitchen2: "photo-1556912173-3bb406ef7e77",
+  kitchen1: "photo-1633119713175-c53c29479984", // marble kitchen, Nigerian new build
+  kitchen2: "photo-1633119712778-30d94755de54", // marble kitchen, Nigerian new build
+  ngRoom1: "photo-1633019485704-44b7ec2d3f08",
+  ngRoom2: "photo-1633019485790-622e70a35be0",
+  ngStairs: "photo-1633019485164-c255a43fdd7e",
   bed2: "photo-1540518614846-7eded433c457",
   plants: "photo-1616594039964-ae9021a400a0",
   open: "photo-1600573472550-8090b5e0745e",
@@ -63,12 +69,16 @@ export const AVATARS = {
   f4: face("photo-1743871698163-a2e470d8eac7"), // Zainab Yusuf
   f5: face("photo-1644152993066-9b9ee687930d"), // Temitope Alade
   f6: face("photo-1613876215075-276fd62c89a4"), // Folake Adebayo
-  m5: face("photo-1657356217673-4f7000f768b4"), // Chief Olumide Bankole
+  m5: face("photo-1533108344127-a586d2b02479"), // Chief Olumide Bankole
+  m6: face("photo-1620932934088-fbdb2920e484"), // Segun Olatunji
+  m7: face("photo-1617440431587-138ca5c563ec"), // Chinedu Obi
+  f7: face("photo-1602342323893-b11f757957c9"), // Blessing Okon
+  f8: face("photo-1602058746409-a4adc6d68270"), // Ebiere Tamuno
 };
 
 export const HERO_IMAGE = img(EXT.lagosDuplex, 1800);
-export const AUTH_IMAGE = img(EXT.lagosDuplex, 1600);
-export const BENEFIT_IMAGES = { tenant: img(INT.cozy, 1000), landlord: img(EXT.lagosBlock, 1000) };
+export const AUTH_IMAGE = img(EXT.estateStreet, 1600);
+export const BENEFIT_IMAGES = { tenant: img(INT.ngStairs, 1000), landlord: img(EXT.lagosBlock, 1000) };
 
 /** The signed-in demo identities used by the dashboards. */
 export const CURRENT_TENANT_ID = "me";
@@ -158,7 +168,8 @@ export const seedProperties: Property[] = [
     neighborhood: "Lekki Phase 1",
     city: "Lagos",
     address: "14 Admiralty Way, Lekki Phase 1, Lagos",
-    price: 750000,
+    price: 12000000,
+    serviceCharge: 1500000,
     type: "Terrace",
     bedrooms: 3,
     bathrooms: 4,
@@ -181,7 +192,8 @@ export const seedProperties: Property[] = [
     neighborhood: "Ikoyi",
     city: "Lagos",
     address: "Bourdillon Road, Ikoyi, Lagos",
-    price: 1200000,
+    price: 30000000,
+    serviceCharge: 6000000,
     type: "Flat",
     bedrooms: 2,
     bathrooms: 3,
@@ -204,7 +216,8 @@ export const seedProperties: Property[] = [
     neighborhood: "Yaba",
     city: "Lagos",
     address: "8 Adeola Street, Sabo, Yaba, Lagos",
-    price: 250000,
+    price: 4000000,
+    serviceCharge: 300000,
     type: "Flat",
     bedrooms: 2,
     bathrooms: 2,
@@ -227,12 +240,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Banana Island",
     city: "Lagos",
     address: "Banana Island Road, Ikoyi, Lagos",
-    price: 4500000,
+    price: 150000000,
+    serviceCharge: 15000000,
     type: "Duplex",
     bedrooms: 5,
     bathrooms: 6,
     area: 650,
-    images: [img(EXT.glass), img(INT.living2), img(INT.open), img(INT.bed3)],
+    images: [img(EXT.curvedVilla), img(INT.ngStairs), img(INT.kitchen1), img(INT.bed3)],
     description:
       "An exceptional five-bedroom detached duplex on Banana Island with a private pool, cinema room, and a two-room boys' quarters. Floor-to-ceiling glass looks over landscaped gardens. Fully serviced with 24/7 power, water treatment and estate security.",
     amenities: ["24/7 power supply", "Swimming pool", "Boys' quarters (BQ)", "Gated estate", "24/7 security", "Air conditioning", "Furnished", "Parking space", "Borehole water"],
@@ -249,12 +263,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Trans-Amadi",
     city: "Port Harcourt",
     address: "Trans-Amadi Layout, Port Harcourt, Rivers",
-    price: 90000,
+    price: 600000,
+    serviceCharge: 0,
     type: "Self-contain",
     bedrooms: 0,
     bathrooms: 1,
     area: 30,
-    images: [img(INT.studio), img(INT.chair), img(INT.kitchen2)],
+    images: [img(EXT.streetBlock), img(INT.studio), img(INT.chair)],
     description:
       "A clean, tiled self-contain with a kitchenette and private bathroom, in a secure compound with a borehole and prepaid meter. Ideal for young professionals working around Trans-Amadi and the Garden City.",
     amenities: ["Borehole water", "Prepaid meter", "24/7 security", "Wi-Fi"],
@@ -271,12 +286,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Old GRA",
     city: "Port Harcourt",
     address: "Forces Avenue, Old GRA, Port Harcourt, Rivers",
-    price: 1200000,
+    price: 15000000,
+    serviceCharge: 0,
     type: "Duplex",
     bedrooms: 5,
     bathrooms: 5,
     area: 480,
-    images: [img(EXT.whiteVilla), img(INT.living3), img(INT.kitchen1), img(INT.bed1)],
+    images: [img(EXT.whiteColumns), img(INT.living3), img(INT.kitchen2), img(INT.bed1)],
     description:
       "A bright five-bedroom detached duplex on a quiet, tree-lined street in Old GRA, with a swimming pool, boys' quarters and parking for four cars. Close to schools, Port Harcourt Club and the Waterlines junction.",
     amenities: ["Swimming pool", "Boys' quarters (BQ)", "Parking space", "Borehole water", "24/7 security", "Air conditioning", "Inverter backup"],
@@ -293,7 +309,8 @@ export const seedProperties: Property[] = [
     neighborhood: "Wuse 2",
     city: "Abuja",
     address: "Aminu Kano Crescent, Wuse 2, Abuja",
-    price: 450000,
+    price: 7000000,
+    serviceCharge: 800000,
     type: "Flat",
     bedrooms: 2,
     bathrooms: 2,
@@ -315,12 +332,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Maitama",
     city: "Abuja",
     address: "Gana Street, Maitama, Abuja",
-    price: 900000,
+    price: 18000000,
+    serviceCharge: 2500000,
     type: "Flat",
     bedrooms: 3,
     bathrooms: 4,
     area: 180,
-    images: [img(EXT.lagosPalms), img(INT.living1), img(INT.kitchen2), img(INT.bed3)],
+    images: [img(EXT.lagosPalms), img(INT.living1), img(INT.ngRoom1), img(INT.bed3)],
     description:
       "Luxury three-bedroom apartment in a high-rise with views across Maitama. Every room is en-suite with a separate guest toilet, a fitted kitchen with pantry, and a rooftop pool and gym in the building.",
     amenities: ["24/7 power supply", "Swimming pool", "Gym", "Elevator", "24/7 security", "Air conditioning", "Parking space", "Balcony"],
@@ -337,12 +355,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Gwarinpa",
     city: "Abuja",
     address: "3rd Avenue, Gwarinpa Estate, Abuja",
-    price: 550000,
+    price: 6500000,
+    serviceCharge: 600000,
     type: "Terrace",
     bedrooms: 4,
     bathrooms: 5,
     area: 260,
-    images: [img(EXT.lagosHouse), img(INT.lounge), img(INT.kitchen1), img(INT.bed4)],
+    images: [img(EXT.greenTerrace), img(INT.lounge), img(INT.kitchen1), img(INT.bed4)],
     description:
       "A spacious four-bedroom terrace with a BQ in one of Abuja's largest estates. Family-friendly with a small garden, ample parking and good schools nearby. Water from a dedicated borehole and a prepaid meter.",
     amenities: ["Boys' quarters (BQ)", "Borehole water", "Prepaid meter", "Parking space", "Gated estate", "Fitted kitchen"],
@@ -359,14 +378,15 @@ export const seedProperties: Property[] = [
     neighborhood: "Bodija",
     city: "Ibadan",
     address: "Awolowo Avenue, Old Bodija, Ibadan, Oyo",
-    price: 60000,
+    price: 350000,
+    serviceCharge: 0,
     type: "Self-contain",
     bedrooms: 0,
     bathrooms: 1,
     area: 28,
-    images: [img(INT.bright), img(INT.chair), img(INT.kitchen2)],
+    images: [img(EXT.oldHouse), img(INT.bright), img(INT.chair)],
     description:
-      "A bright self-contain with POP ceilings and a private kitchenette, a few minutes from the University of Ibadan and Bodija Market. Prepaid meter and running water.",
+      "A neat, tiled self-contain with POP ceilings and a private kitchenette in a quiet Old Bodija compound, a few minutes from the University of Ibadan and Bodija Market. Prepaid meter and running water.",
     amenities: ["Prepaid meter", "Borehole water", "Furnished", "Wi-Fi"],
     landlordId: "l4",
     featured: false,
@@ -381,12 +401,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Jericho GRA",
     city: "Ibadan",
     address: "Jericho Reservation Area, Ibadan, Oyo",
-    price: 400000,
+    price: 4500000,
+    serviceCharge: 0,
     type: "Duplex",
     bedrooms: 4,
     bathrooms: 4,
     area: 320,
-    images: [img(EXT.classic), img(INT.hall), img(INT.dining), img(INT.bed1)],
+    images: [img(EXT.lagosHouse), img(INT.hall), img(INT.dining), img(INT.bed1)],
     description:
       "An elegant four-bedroom duplex in Jericho GRA with a large compound, boys' quarters and mature trees. Quiet and secure, close to the Jericho Specialist Hospital and Dugbe.",
     amenities: ["Boys' quarters (BQ)", "Parking space", "Borehole water", "24/7 security", "Inverter backup", "Balcony"],
@@ -403,12 +424,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Chevron, Lekki",
     city: "Lagos",
     address: "Chevron Drive, Lekki, Lagos",
-    price: 950000,
+    price: 15000000,
+    serviceCharge: 2000000,
     type: "Terrace",
     bedrooms: 4,
     bathrooms: 5,
     area: 280,
-    images: [img(EXT.dusk), img(INT.living3), img(INT.open), img(INT.bed3)],
+    images: [img(EXT.estateStreet), img(INT.living3), img(INT.ngRoom2), img(INT.bed3)],
     description:
       "A modern four-bedroom terrace duplex with a BQ in a serviced estate along Chevron Drive. Spacious living and dining, a family lounge upstairs and a shared estate pool and gym.",
     amenities: ["24/7 power supply", "Swimming pool", "Gym", "Gated estate", "Boys' quarters (BQ)", "Parking space", "Air conditioning"],
@@ -426,12 +448,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Gbagada Phase 2",
     city: "Lagos",
     address: "Gbagada Phase 2, Lagos",
-    price: 180000,
+    price: 2500000,
+    serviceCharge: 150000,
     type: "Mini flat",
     bedrooms: 1,
     bathrooms: 1,
     area: 55,
-    images: [img(INT.loft), img(INT.living2), img(INT.kitchen1), img(INT.bed4)],
+    images: [img(EXT.whiteModern), img(INT.loft), img(INT.kitchen2), img(INT.bed4)],
     description:
       "A newly built one-bedroom mini flat in a quiet close in Gbagada Phase 2, with easy access to the Third Mainland Bridge and Ikorodu Road. Prepaid meter and borehole.",
     amenities: ["Prepaid meter", "Borehole water", "Parking space", "Fitted kitchen"],
@@ -449,12 +472,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Eko Atlantic",
     city: "Lagos",
     address: "Eko Atlantic City, Victoria Island, Lagos",
-    price: 3800000,
+    price: 85000000,
+    serviceCharge: 10000000,
     type: "Penthouse",
     bedrooms: 3,
     bathrooms: 4,
     area: 300,
-    images: [img(EXT.tower), img(INT.living1), img(INT.open), img(INT.bed2)],
+    images: [img(EXT.curvedTower), img(INT.living1), img(INT.open), img(INT.bed2)],
     description:
       "A rare penthouse overlooking the Atlantic, with a private terrace, smart-home controls and premium finishes. Residents enjoy a rooftop pool, concierge and uninterrupted power.",
     amenities: ["24/7 power supply", "Swimming pool", "Elevator", "Furnished", "Gym", "24/7 security", "Air conditioning", "Balcony"],
@@ -471,12 +495,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Asokoro",
     city: "Abuja",
     address: "Yakubu Gowon Crescent, Asokoro, Abuja",
-    price: 2000000,
+    price: 35000000,
+    serviceCharge: 4000000,
     type: "Penthouse",
     bedrooms: 4,
     bathrooms: 5,
     area: 340,
-    images: [img(EXT.terrace), img(INT.lounge), img(INT.dining), img(INT.bed1)],
+    images: [img(EXT.sepiaModern), img(INT.lounge), img(INT.ngStairs), img(INT.bed1)],
     description:
       "A refined four-bedroom penthouse with a wide terrace and views over Asokoro's diplomatic district. Fitted kitchen, study, BQ, and round-the-clock power and security.",
     amenities: ["24/7 power supply", "Balcony", "Elevator", "Boys' quarters (BQ)", "24/7 security", "Air conditioning", "Parking space"],
@@ -493,12 +518,13 @@ export const seedProperties: Property[] = [
     neighborhood: "Oluyole Estate",
     city: "Ibadan",
     address: "Oluyole Estate, Ibadan, Oyo",
-    price: 120000,
+    price: 900000,
+    serviceCharge: 0,
     type: "Mini flat",
     bedrooms: 1,
     bathrooms: 1,
     area: 60,
-    images: [img(EXT.modernWood), img(INT.living2), img(INT.kitchen2), img(INT.bed3)],
+    images: [img(EXT.estateComplex), img(INT.ngRoom2), img(INT.kitchen2), img(INT.bed3)],
     description:
       "A tastefully finished one-bedroom mini flat in Oluyole Estate with a fitted kitchen, POP ceilings and a quiet, secure compound. Close to Ring Road and Challenge.",
     amenities: ["Prepaid meter", "Borehole water", "Fitted kitchen", "24/7 security", "Parking space"],
@@ -525,27 +551,27 @@ export const TYPE_PLURALS: Record<string, string> = {
 
 export const CATEGORY_IMAGES: Record<string, string> = {
   Flat: img(EXT.lagosEstate, 800),
-  "Mini flat": img(INT.loft, 800),
-  "Self-contain": img(INT.studio, 800),
-  Terrace: img(EXT.lagosHouse, 800),
-  Duplex: img(EXT.whiteVilla, 800),
-  Penthouse: img(EXT.lagosTower, 800),
+  "Mini flat": img(EXT.whiteModern, 800),
+  "Self-contain": img(EXT.streetBlock, 800),
+  Terrace: img(EXT.greenTerrace, 800),
+  Duplex: img(EXT.whiteColumns, 800),
+  Penthouse: img(EXT.curvedTower, 800),
 };
 
 /** Photos offered in the landlord "add property" picker. */
 export const PHOTO_LIBRARY = [
   EXT.lagosDuplex,
+  EXT.estateStreet,
+  EXT.whiteColumns,
   EXT.lagosBlock,
   EXT.lagosEstate,
-  EXT.lagosHouse,
-  EXT.lagosTower,
-  EXT.lagosPalms,
-  INT.living1,
-  INT.cozy,
+  EXT.greenTerrace,
+  EXT.streetBlock,
+  EXT.whiteModern,
   INT.kitchen1,
+  INT.ngStairs,
+  INT.living1,
   INT.bed1,
-  INT.studio,
-  INT.living2,
 ].map((id) => img(id));
 
 export const testimonials = [
@@ -564,9 +590,9 @@ export const testimonials = [
       "RentEase replaced my notebooks and endless WhatsApp chats. Applications, maintenance and rent tracking now live in one calm dashboard.",
   },
   {
-    name: "Temitope Alade",
+    name: "Blessing Okon",
     role: "Tenant · Wuse 2, Abuja",
-    avatar: AVATARS.f5,
+    avatar: AVATARS.f7,
     quote:
       "The filters are genuinely useful — I could narrow down to estates with 24-hour power and borehole water, then compare them side by side.",
   },
@@ -695,7 +721,7 @@ export const seedThreads: Thread[] = [
     propertyId: "p1",
     unreadFor: "landlord",
     messages: [
-      { id: "m7", from: "tenant", text: "Good afternoon sir. I just applied for Admiralty Court Terrace. Is there parking space for two cars?", at: daysAgo(1) },
+      { id: "m7", from: "tenant", text: "Good afternoon sir. I just applied for Admiralty Court Terrace. Is the ₦1.5M service charge negotiable, and is there parking for two cars?", at: daysAgo(1) },
     ],
   },
   {
@@ -766,14 +792,20 @@ export const seedMaintenance: MaintenanceRequest[] = [
 ];
 
 export const tenantPayments: Payment[] = [
-  { id: "pay1", date: "2026-12-01", description: "December rent", amount: 250000, method: "Debit card •••• 4242", status: "Paid" },
-  { id: "pay2", date: "2026-11-01", description: "November rent", amount: 250000, method: "Debit card •••• 4242", status: "Paid" },
-  { id: "pay3", date: "2026-10-01", description: "October rent", amount: 250000, method: "Bank transfer", status: "Paid" },
-  { id: "pay4", date: "2026-09-14", description: "Service charge (Q4)", amount: 75000, method: "Debit card •••• 4242", status: "Paid" },
-  { id: "pay5", date: "2026-09-01", description: "September rent", amount: 250000, method: "Bank transfer", status: "Paid" },
-  { id: "pay6", date: "2026-08-01", description: "August rent", amount: 250000, method: "Bank transfer", status: "Paid" },
-  { id: "pay7", date: "2026-07-01", description: "Caution fee (refundable)", amount: 250000, method: "Bank transfer", status: "Paid" },
+  { id: "pay1", date: "2026-10-01", description: "Service charge (Q4 2026)", amount: 75000, method: "Debit card •••• 4242", status: "Paid" },
+  { id: "pay2", date: "2026-07-01", description: "Service charge (Q3 2026)", amount: 75000, method: "Debit card •••• 4242", status: "Paid" },
+  { id: "pay3", date: "2026-06-24", description: "Annual rent (Jul 2026 – Jun 2027)", amount: 4000000, method: "Bank transfer", status: "Paid" },
+  { id: "pay4", date: "2026-06-24", description: "Caution fee (refundable, 10%)", amount: 400000, method: "Bank transfer", status: "Paid" },
+  { id: "pay5", date: "2026-06-24", description: "Agency fee (10%)", amount: 400000, method: "Bank transfer", status: "Paid" },
+  { id: "pay6", date: "2026-06-24", description: "Legal / agreement fee (10%)", amount: 400000, method: "Bank transfer", status: "Paid" },
 ];
+
+/** Bills the demo tenant can pay next (simulated). */
+export const UPCOMING_BILLS = [
+  { description: "Service charge (Q1 2027)", amount: 75000, due: "2027-01-01" },
+  { description: "Rent renewal (Jul 2027 – Jun 2028)", amount: 4000000, due: "2027-07-01" },
+];
+export const LEASE = { start: "2026-07-01", end: "2027-06-30", renewal: "2027-07-01" };
 
 export const landlordTenants: TenantRecord[] = [
   {
@@ -785,7 +817,7 @@ export const landlordTenants: TenantRecord[] = [
     propertyId: "p3",
     leaseStart: "2026-07-01",
     leaseEnd: "2027-06-30",
-    rent: 250000,
+    rent: 4000000,
     paymentStatus: "Paid",
   },
   {
@@ -797,7 +829,7 @@ export const landlordTenants: TenantRecord[] = [
     propertyId: "p1",
     leaseStart: "2026-03-01",
     leaseEnd: "2027-02-28",
-    rent: 750000,
+    rent: 12000000,
     paymentStatus: "Pending",
   },
   {
@@ -807,24 +839,26 @@ export const landlordTenants: TenantRecord[] = [
     email: "ifeanyi.okeke@rentease.demo",
     phone: "+234 807 555 0177",
     propertyId: "p12",
-    leaseStart: "2025-11-01",
-    leaseEnd: "2026-12-31",
-    rent: 950000,
+    leaseStart: "2025-12-01",
+    leaseEnd: "2026-11-30",
+    rent: 15000000,
     paymentStatus: "Overdue",
   },
 ];
 
+/** Rent, caution fees and quarterly service charges collected each month in 2026.
+ *  Nigerian rent is paid yearly, so collections spike in renewal months. */
 export const monthlyIncome = [
-  { month: "Jan", amount: 1700000 },
-  { month: "Feb", amount: 1700000 },
-  { month: "Mar", amount: 1950000 },
-  { month: "Apr", amount: 1950000 },
-  { month: "May", amount: 1950000 },
-  { month: "Jun", amount: 1700000 },
-  { month: "Jul", amount: 2200000 },
-  { month: "Aug", amount: 1950000 },
-  { month: "Sep", amount: 2025000 },
-  { month: "Oct", amount: 1950000 },
-  { month: "Nov", amount: 1950000 },
-  { month: "Dec", amount: 1250000 },
+  { month: "Jan", amount: 875000 },
+  { month: "Feb", amount: 0 },
+  { month: "Mar", amount: 13575000 },
+  { month: "Apr", amount: 875000 },
+  { month: "May", amount: 0 },
+  { month: "Jun", amount: 4400000 },
+  { month: "Jul", amount: 950000 },
+  { month: "Aug", amount: 0 },
+  { month: "Sep", amount: 0 },
+  { month: "Oct", amount: 950000 },
+  { month: "Nov", amount: 0 },
+  { month: "Dec", amount: 0 },
 ];

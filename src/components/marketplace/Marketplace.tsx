@@ -194,7 +194,7 @@ export function Marketplace() {
         </div>
       </div>
       <div>
-        <p className="label">Monthly rent (₦)</p>
+        <p className="label">Annual rent (₦)</p>
         <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
@@ -218,7 +218,7 @@ export function Marketplace() {
           />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {[200000, 500000, 1000000].map((v) => (
+          {[1000000, 5000000, 15000000].map((v) => (
             <button key={v} onClick={() => update({ min: "", max: String(v) })} className="chip bg-canvas text-ink-soft hover:bg-sand">
               Under {formatNairaShort(v)}
             </button>

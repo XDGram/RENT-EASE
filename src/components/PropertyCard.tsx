@@ -34,7 +34,7 @@ export function PropertyCard({ property, className, priority }: { property: Prop
         <SaveButton id={p.id} className="absolute right-3 top-3" />
         <div className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-sm font-semibold shadow-sm backdrop-blur">
           {formatPrice(p.price)}
-          <span className="font-normal text-muted"> /mo</span>
+          <span className="font-normal text-muted"> /yr</span>
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">

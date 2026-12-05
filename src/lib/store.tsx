@@ -101,7 +101,7 @@ interface StoreValue extends PersistedState {
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
-const STORAGE_KEY = "rentease-demo-ng-v1";
+const STORAGE_KEY = "rentease-demo-ng-v2";
 
 const AUTO_REPLIES = [
   "Thank you for your message! I'll get back to you shortly with more details.",
