@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, BedDouble, Building2, DollarSign, MapPin, Search } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Banknote, MapPin, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { CITIES, PROPERTY_TYPES } from "@/lib/data";
 import { formatNairaShort } from "@/lib/utils";
@@ -95,7 +95,7 @@ export function FindRental() {
               ]}
             />
             <PillSelect
-              icon={DollarSign}
+              icon={Banknote}
               label="Max price"
               value={max}
               onChange={setMax}

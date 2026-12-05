@@ -42,7 +42,7 @@ const INT = {
   bed1: "photo-1505691938895-1758d7feb511",
   chair: "photo-1586023492125-27b2c045efd7",
   lounge: "photo-1554995207-c18c203602cb",
-  kitchen1: "photo-1556909114-f6e7ad7d3136",
+  kitchen1: "photo-1507089947368-19c1da9775ae",
   kitchen2: "photo-1556912173-3bb406ef7e77",
   bed2: "photo-1540518614846-7eded433c457",
   plants: "photo-1616594039964-ae9021a400a0",

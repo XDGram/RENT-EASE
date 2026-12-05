@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarClock, DollarSign, Download, TrendingUp, Wallet } from "lucide-react";
+import { CalendarClock, Banknote, Download, TrendingUp, Wallet } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { CURRENT_LANDLORD_ID, landlordTenants, monthlyIncome } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
@@ -26,7 +26,7 @@ export default function IncomePage() {
         action={<button onClick={() => toast("Income report export is simulated in this demo", "info")} className="btn-ghost"><Download className="h-4 w-4" /> Export report</button>}
       />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard dark icon={DollarSign} label="Collected (12 mo)" value={formatPrice(total)} hint="+18% vs previous year" />
+        <StatCard dark icon={Banknote} label="Collected (12 mo)" value={formatPrice(total)} hint="+18% vs previous year" />
         <StatCard icon={TrendingUp} label="Monthly average" value={formatPrice(Math.round(avg))} />
         <StatCard icon={Wallet} label="Best month" value={formatPrice(best.amount)} hint={best.month} />
         <StatCard icon={CalendarClock} label="Outstanding" value={formatPrice(outstanding)} hint={`${tenants.filter((t) => t.paymentStatus !== "Paid").length} tenants`} />

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Briefcase, CalendarDays, Check, DollarSign, FileText, Mail, X } from "lucide-react";
+import { Briefcase, CalendarDays, Check, Banknote, FileText, Mail, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { CURRENT_LANDLORD_ID } from "@/lib/data";
 import type { ApplicationStatus } from "@/lib/types";
@@ -55,7 +55,7 @@ export default function LandlordApplications() {
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
                   <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><Briefcase className="h-4 w-4 text-muted" /><span className="truncate">{a.occupation}</span></div>
-                  <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><DollarSign className="h-4 w-4 text-muted" />{formatPrice(a.income)}/mo <span className="text-xs text-muted">({ratio}× rent)</span></div>
+                  <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><Banknote className="h-4 w-4 text-muted" />{formatPrice(a.income)}/mo <span className="text-xs text-muted">({ratio}× rent)</span></div>
                   <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><CalendarDays className="h-4 w-4 text-muted" />Move-in {formatDate(a.moveIn, { month: "short", day: "numeric" })}</div>
                   <div className="flex items-center gap-2 rounded-2xl bg-canvas p-3"><FileText className="h-4 w-4 text-muted" />{a.leaseMonths}-month lease</div>
                 </dl>

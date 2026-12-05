@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, DollarSign, FileText, Percent, Plus, Wrench } from "lucide-react";
+import { Building2, Banknote, FileText, Percent, Plus, Wrench } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { CURRENT_LANDLORD_ID, DEMO_LANDLORD_NAME, landlordTenants, monthlyIncome } from "@/lib/data";
 import { formatPrice, timeAgo } from "@/lib/utils";
@@ -31,7 +31,7 @@ export default function LandlordOverview() {
         action={<Link href="/dashboard/landlord/properties/new" className="btn-brand"><Plus className="h-4 w-4" /> Add property</Link>}
       />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard dark icon={DollarSign} label="Monthly rent roll" value={formatPrice(monthly)} hint={`${formatPrice(ytd)} collected this year`} />
+        <StatCard dark icon={Banknote} label="Monthly rent roll" value={formatPrice(monthly)} hint={`${formatPrice(ytd)} collected this year`} />
         <StatCard icon={Building2} label="Properties" value={mine.length} hint={`${mine.filter((p) => p.status === "Active").length} active · ${mine.filter((p) => p.status === "Draft").length} draft`} />
         <StatCard icon={Percent} label="Occupancy" value={`${occupancy}%`} hint={`${occupied} of ${listed} listed homes let`} />
         <StatCard icon={FileText} label="Pending applications" value={pending.length} hint={`${apps.length} received in total`} />
