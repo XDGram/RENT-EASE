@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowRight, BedDouble, Building2, DollarSign, MapPin, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { CITIES, PROPERTY_TYPES } from "@/lib/data";
+import { formatNairaShort } from "@/lib/utils";
 import { PropertyCard } from "../PropertyCard";
 import { Reveal } from "../Reveal";
 
@@ -74,7 +75,7 @@ export function FindRental() {
             <h2 className="text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
               Find your <span className="text-muted">next home</span>
             </h2>
-            <p className="mt-3 text-sm text-muted">Hand-picked apartments from verified landlords, ready to move in.</p>
+            <p className="mt-3 text-sm text-muted">Hand-picked homes from verified landlords across Lagos, Abuja, Port Harcourt and Ibadan.</p>
           </Reveal>
 
           <Reveal delay={0.1} className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]">
@@ -86,7 +87,7 @@ export function FindRental() {
               value={beds}
               onChange={setBeds}
               options={[
-                { value: "0", label: "Studio" },
+                { value: "0", label: "Self-contain" },
                 { value: "1", label: "1+ bedroom" },
                 { value: "2", label: "2+ bedrooms" },
                 { value: "3", label: "3+ bedrooms" },
@@ -98,7 +99,7 @@ export function FindRental() {
               label="Max price"
               value={max}
               onChange={setMax}
-              options={[2000, 3000, 4000, 6000, 10000].map((v) => ({ value: String(v), label: `Up to $${v.toLocaleString()}` }))}
+              options={[150000, 300000, 500000, 1000000, 3000000].map((v) => ({ value: String(v), label: `Up to ${formatNairaShort(v)}` }))}
             />
             <button onClick={search} className="btn-dark h-full min-h-12 px-7 sm:col-span-2 lg:col-span-1">
               <Search className="h-4 w-4" /> Search
@@ -115,7 +116,7 @@ export function FindRental() {
 
           <div className="mt-12 flex justify-center">
             <Link href="/apartments" className="btn-ghost px-6">
-              Browse all apartments <ArrowRight className="h-4 w-4" />
+              Browse all homes <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

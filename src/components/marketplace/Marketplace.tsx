@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { MapPin, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { ALL_AMENITIES, CITIES, PROPERTY_TYPES } from "@/lib/data";
-import { cn, isNew } from "@/lib/utils";
+import { cn, formatNairaShort, isNew } from "@/lib/utils";
 import { PropertyCard } from "../PropertyCard";
 import { EmptyState } from "../EmptyState";
 import { Modal } from "../Modal";
@@ -37,7 +37,7 @@ const VIEWS = [
 
 const BEDS = [
   { value: "", label: "Any" },
-  { value: "0", label: "Studio" },
+  { value: "0", label: "Self-con" },
   { value: "1", label: "1+" },
   { value: "2", label: "2+" },
   { value: "3", label: "3+" },
@@ -139,9 +139,9 @@ export function Marketplace() {
   const activeChips = [
     filters.q && { key: "q", label: `“${filters.q}”`, clear: () => (setQueryInput(""), update({ q: "" })) },
     filters.type && { key: "type", label: filters.type, clear: () => update({ type: "" }) },
-    filters.beds && { key: "beds", label: filters.beds === "0" ? "Studio" : `${filters.beds}+ beds`, clear: () => update({ beds: "" }) },
-    filters.min && { key: "min", label: `Min $${Number(filters.min).toLocaleString()}`, clear: () => update({ min: "" }) },
-    filters.max && { key: "max", label: `Max $${Number(filters.max).toLocaleString()}`, clear: () => update({ max: "" }) },
+    filters.beds && { key: "beds", label: filters.beds === "0" ? "Self-contain" : `${filters.beds}+ beds`, clear: () => update({ beds: "" }) },
+    filters.min && { key: "min", label: `Min ${formatNairaShort(Number(filters.min))}`, clear: () => update({ min: "" }) },
+    filters.max && { key: "max", label: `Max ${formatNairaShort(Number(filters.max))}`, clear: () => update({ max: "" }) },
     ...filters.amenities.map((a) => ({ key: a, label: a, clear: () => update({ amenities: filters.amenities.filter((x) => x !== a) }) })),
   ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
 
@@ -194,7 +194,7 @@ export function Marketplace() {
         </div>
       </div>
       <div>
-        <p className="label">Monthly price (USD)</p>
+        <p className="label">Monthly rent (₦)</p>
         <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
@@ -218,9 +218,9 @@ export function Marketplace() {
           />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {[2000, 3000, 5000].map((v) => (
+          {[200000, 500000, 1000000].map((v) => (
             <button key={v} onClick={() => update({ min: "", max: String(v) })} className="chip bg-canvas text-ink-soft hover:bg-sand">
-              Under ${v.toLocaleString()}
+              Under {formatNairaShort(v)}
             </button>
           ))}
         </div>
@@ -259,7 +259,7 @@ export function Marketplace() {
           <div className="container-x">
             <p className="text-sm text-muted">Marketplace</p>
             <h1 className="mt-1 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
-              Apartments <span className="text-muted">for rent</span>
+              Homes <span className="text-muted">for rent</span>
             </h1>
             <form
               onSubmit={(e) => {
@@ -272,7 +272,7 @@ export function Marketplace() {
               <input
                 value={queryInput}
                 onChange={(e) => setQueryInput(e.target.value)}
-                placeholder="Search by city, neighborhood or address"
+                placeholder="Search by city, area or address — e.g. Lekki, Wuse 2"
                 aria-label="Search by location"
                 className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-faint"
               />

@@ -41,9 +41,9 @@ interface PersistedState {
 }
 
 const defaultProfile: Profile = {
-  name: "Amara Johnson",
-  email: "amara.johnson@rentease.demo",
-  phone: "+1 (512) 555-0101",
+  name: "Adaeze Nwosu",
+  email: "adaeze.nwosu@rentease.demo",
+  phone: "+234 802 555 0101",
   occupation: "Product designer",
   bio: "Designer, plant collector and weekend cyclist. Looking for bright spaces close to good coffee.",
   notifyEmail: true,
@@ -101,12 +101,12 @@ interface StoreValue extends PersistedState {
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
-const STORAGE_KEY = "rentease-demo-v1";
+const STORAGE_KEY = "rentease-demo-ng-v1";
 
 const AUTO_REPLIES = [
-  "Thanks for your message! I'll get back to you shortly with more details.",
+  "Thank you for your message! I'll get back to you shortly with more details.",
   "Great question — yes, that should be possible. Let me confirm and follow up today.",
-  "Thanks for reaching out. Would you like to schedule a viewing this week?",
+  "Thanks for reaching out. Would you like to come for an inspection this week?",
 ];
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
@@ -145,7 +145,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const text =
         replier === "landlord"
           ? AUTO_REPLIES[Math.floor(Math.random() * AUTO_REPLIES.length)]
-          : "Thank you! That sounds good to me.";
+          : "Thank you sir/ma, that works for me.";
       timers.current.push(
         setTimeout(() => {
           setState((s) => ({

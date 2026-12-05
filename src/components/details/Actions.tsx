@@ -204,13 +204,13 @@ export function ApplyModal({ open, onClose, property }: { open: boolean; onClose
             {errors.occupation && <p className="mt-1 text-xs text-red-500">{errors.occupation}</p>}
           </div>
           <div>
-            <label className="label" htmlFor="ap-inc">Monthly income (USD)</label>
-            <input id="ap-inc" type="number" min={0} value={form.income} onChange={set("income")} placeholder="e.g. 6500" className="input" />
+            <label className="label" htmlFor="ap-inc">Monthly income (₦)</label>
+            <input id="ap-inc" type="number" min={0} value={form.income} onChange={set("income")} placeholder="e.g. 800000" className="input" />
             {errors.income && <p className="mt-1 text-xs text-red-500">{errors.income}</p>}
           </div>
           <div className="sm:col-span-2">
             <label className="label" htmlFor="ap-msg">Message to landlord</label>
-            <textarea id="ap-msg" rows={4} value={form.message} onChange={set("message")} placeholder="Introduce yourself, who will live with you, pets, etc." className="input resize-none" />
+            <textarea id="ap-msg" rows={4} value={form.message} onChange={set("message")} placeholder="Introduce yourself, your work, and who will live with you." className="input resize-none" />
             {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
           </div>
           <button disabled={s.state === "loading"} className="btn-dark sm:col-span-2">

@@ -1,4 +1,4 @@
-export type PropertyType = "Apartment" | "Studio" | "Duplex" | "Penthouse" | "Loft" | "Townhouse";
+export type PropertyType = "Flat" | "Mini flat" | "Self-contain" | "Terrace" | "Duplex" | "Penthouse";
 export type ListingStatus = "Active" | "Draft" | "Rented";
 
 export interface Property {
@@ -80,7 +80,7 @@ export interface MaintenanceRequest {
   propertyId: string;
   tenantId: string;
   tenantName: string;
-  category: "Plumbing" | "Electrical" | "Appliance" | "Heating & cooling" | "Noise complaint" | "Other";
+  category: "Plumbing" | "Electrical" | "Water supply" | "Appliance" | "Security" | "Noise complaint" | "Other";
   title: string;
   description: string;
   priority: MaintenancePriority;

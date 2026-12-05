@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { formatPrice } from "@/lib/utils";
+import { formatNairaShort, formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
 /** Single-series monthly income bar chart with per-bar hover tooltip. */
 export function IncomeChart({ data, height = 220 }: { data: { month: string; amount: number }[]; height?: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.amount));
-  const top = Math.ceil(max / 5000) * 5000;
+  const top = Math.ceil(max / 500000) * 500000;
   const ticks = [0, top / 2, top];
   const current = new Date().getMonth();
 
@@ -16,9 +16,9 @@ export function IncomeChart({ data, height = 220 }: { data: { month: string; amo
     <figure aria-label="Monthly rental income, last 12 months">
       <div className="relative flex gap-3" style={{ height }}>
         {/* y-axis */}
-        <div className="flex w-10 flex-col-reverse justify-between pb-6 text-right text-[11px] text-muted">
+        <div className="flex w-12 flex-col-reverse justify-between pb-6 text-right text-[11px] text-muted">
           {ticks.map((t) => (
-            <span key={t} className="-translate-y-1/2 leading-none first:translate-y-1/2">${t / 1000}k</span>
+            <span key={t} className="-translate-y-1/2 leading-none first:translate-y-1/2">{formatNairaShort(t)}</span>
           ))}
         </div>
         <div className="relative flex-1">

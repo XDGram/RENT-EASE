@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Bell, CheckCircle2, Heart, MessageSquare, ShieldCheck, Users, Wrench } from "lucide-react";
-import { img } from "@/lib/data";
+import { BENEFIT_IMAGES } from "@/lib/data";
 import { Reveal } from "../Reveal";
 
 const tenant = [
-  { icon: ShieldCheck, text: "Verified landlords and honest, up-to-date listings" },
+  { icon: ShieldCheck, text: "Verified landlords — no fake listings, no agent wahala" },
   { icon: Heart, text: "Save favourites and compare homes side by side" },
   { icon: MessageSquare, text: "Message landlords and book inspections instantly" },
-  { icon: Wrench, text: "Report maintenance issues and track their progress" },
+  { icon: Wrench, text: "Report repairs — water, power, security — and track progress" },
 ];
 
 const landlord = [
@@ -32,7 +32,7 @@ export function Benefits() {
         <Reveal>
           <div className="flex h-full flex-col overflow-hidden rounded-[32px] bg-sand">
             <div className="relative h-56 sm:h-64">
-              <Image src={img("photo-1522708323590-d24dbb6b0267", 1000)} alt="Bright living room" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+              <Image src={BENEFIT_IMAGES.tenant} alt="Bright living room" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
               <span className="chip absolute left-5 top-5 bg-white text-ink">For tenants</span>
             </div>
             <div className="flex flex-1 flex-col p-7 sm:p-9">
@@ -55,7 +55,7 @@ export function Benefits() {
         <Reveal delay={0.1}>
           <div className="flex h-full flex-col overflow-hidden rounded-[32px] bg-ink text-white">
             <div className="relative h-56 sm:h-64">
-              <Image src={img("photo-1545324418-cc1a3fa10c00", 1000)} alt="Apartment building" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover opacity-80" />
+              <Image src={BENEFIT_IMAGES.landlord} alt="Apartment block in Lagos" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover opacity-80" />
               <span className="chip absolute left-5 top-5 bg-brand text-white">For landlords</span>
             </div>
             <div className="flex flex-1 flex-col p-7 sm:p-9">

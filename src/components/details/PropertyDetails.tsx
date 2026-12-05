@@ -27,7 +27,7 @@ export function PropertyDetails({ id }: { id: string }) {
       <div className="container-x py-20">
         <EmptyState
           icon={Home}
-          title="Apartment not found"
+          title="Property not found"
           description="This listing may have been removed or is no longer available."
           action={<Link href="/apartments" className="btn-dark">Browse apartments</Link>}
         />
@@ -52,9 +52,9 @@ export function PropertyDetails({ id }: { id: string }) {
   };
 
   const facts = [
-    { icon: BedDouble, label: "Bedrooms", value: property.bedrooms === 0 ? "Studio" : property.bedrooms },
+    { icon: BedDouble, label: "Bedrooms", value: property.bedrooms === 0 ? "Self-con" : property.bedrooms },
     { icon: Bath, label: "Bathrooms", value: property.bathrooms },
-    { icon: Maximize2, label: "Area", value: `${property.area.toLocaleString()} ft²` },
+    { icon: Maximize2, label: "Area", value: `${property.area.toLocaleString()} m²` },
     { icon: Home, label: "Type", value: property.type },
   ];
 
@@ -125,8 +125,8 @@ export function PropertyDetails({ id }: { id: string }) {
             <h2 className="text-xl font-medium tracking-tight">Lease details</h2>
             <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
               <div><dt className="text-muted">Listed</dt><dd className="mt-0.5 font-medium">{formatDate(property.listedAt)}</dd></div>
-              <div><dt className="text-muted">Security deposit</dt><dd className="mt-0.5 font-medium">{formatPrice(property.price)}</dd></div>
-              <div><dt className="text-muted">Minimum lease</dt><dd className="mt-0.5 font-medium">6 months</dd></div>
+              <div><dt className="text-muted">Caution fee (refundable)</dt><dd className="mt-0.5 font-medium">{formatPrice(property.price)}</dd></div>
+              <div><dt className="text-muted">Minimum lease</dt><dd className="mt-0.5 font-medium">12 months</dd></div>
             </dl>
           </section>
         </div>

@@ -7,9 +7,10 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, MapPin, Quote, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
+import { CITIES } from "@/lib/data";
 import { cn, formatPrice } from "@/lib/utils";
 
-const tabs = ["All", "Apartment", "Studio", "Townhouse"] as const;
+const tabs = ["All", "Flat", "Self-contain", "Duplex"] as const;
 
 export function Hero() {
   const router = useRouter();
@@ -73,7 +74,7 @@ export function Hero() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="City, neighborhood or address"
+                  placeholder="Lekki, Yaba, Wuse 2, GRA…"
                   aria-label="Search location"
                   className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-faint"
                 />
@@ -83,7 +84,7 @@ export function Hero() {
               </form>
               <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted">
                 Popular:
-                {["Austin", "Miami", "Seattle", "San Francisco"].map((c) => (
+                {CITIES.map((c) => (
                   <Link key={c} href={`/apartments?q=${encodeURIComponent(c)}`} className="underline-offset-4 hover:text-ink hover:underline">
                     {c}
                   </Link>
@@ -129,7 +130,7 @@ export function Hero() {
                     {current.title}
                   </Link>
                   <p className="mt-1 line-clamp-2 text-xs text-muted">
-                    {current.neighborhood}, {current.city} · {current.bedrooms || "Studio"} {current.bedrooms ? "bedrooms" : ""}
+                    {current.neighborhood}, {current.city} · {current.bedrooms ? `${current.bedrooms} bedrooms` : "Self-contain"}
                   </p>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="rounded-full bg-sand px-3 py-1.5 text-xs font-semibold">

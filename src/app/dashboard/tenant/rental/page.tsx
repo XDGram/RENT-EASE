@@ -41,9 +41,9 @@ export default function RentalPage() {
               <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
                   ["Monthly rent", formatPrice(p.price)],
-                  ["Deposit held", formatPrice(p.price)],
+                  ["Caution fee held", formatPrice(p.price)],
                   ["Bedrooms", p.bedrooms],
-                  ["Area", `${p.area} ft²`],
+                  ["Area", `${p.area} m²`],
                 ].map(([k, v]) => (
                   <div key={String(k)} className="rounded-2xl bg-canvas p-4">
                     <dt className="text-xs text-muted">{k}</dt>
@@ -114,7 +114,7 @@ export default function RentalPage() {
 
           <div className="flex items-start gap-3 rounded-[26px] bg-brand-soft p-5 text-sm text-brand-dark">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" />
-            Your deposit is protected in a government-approved scheme and returned within 14 days of your lease ending.
+            Your refundable caution fee is held by RentEase and returned within 14 days of your lease ending, less any agreed repairs.
           </div>
         </div>
       </div>

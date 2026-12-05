@@ -4,27 +4,12 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Check, ImagePlus, Loader2, X } from "lucide-react";
-import { ALL_AMENITIES, CITIES, PROPERTY_TYPES, img } from "@/lib/data";
+import { ALL_AMENITIES, CITIES, PHOTO_LIBRARY, PROPERTY_TYPES } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import type { ListingStatus, Property, PropertyType } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { Panel } from "./ui";
 
-/** Curated photo library standing in for real uploads in this frontend-only demo. */
-const PHOTO_LIBRARY = [
-  "photo-1600585154340-be6161a56a0c",
-  "photo-1600607687939-ce8a6c25118c",
-  "photo-1502672260266-1c1ef2d93688",
-  "photo-1522708323590-d24dbb6b0267",
-  "photo-1556909114-f6e7ad7d3136",
-  "photo-1505691938895-1758d7feb511",
-  "photo-1560448204-e02f11c3d0e2",
-  "photo-1545324418-cc1a3fa10c00",
-  "photo-1616594039964-ae9021a400a0",
-  "photo-1631049307264-da0ec9d70304",
-  "photo-1570129477492-45c003edd2be",
-  "photo-1600566753190-17f0baa2a6c3",
-].map((id) => img(id));
 
 type FormState = {
   title: string;
@@ -45,7 +30,7 @@ type FormState = {
 
 const toForm = (p?: Property): FormState => ({
   title: p?.title ?? "",
-  type: p?.type ?? "Apartment",
+  type: p?.type ?? "Flat",
   city: p?.city ?? CITIES[0],
   neighborhood: p?.neighborhood ?? "",
   address: p?.address ?? "",
@@ -80,8 +65,8 @@ export function PropertyForm({ property }: { property?: Property }) {
     if (form.title.trim().length < 4) e.title = "Add a descriptive title (4+ characters)";
     if (!form.neighborhood.trim()) e.neighborhood = "Neighborhood is required";
     if (form.address.trim().length < 6) e.address = "Enter the full street address";
-    if (!form.price || Number(form.price) < 100) e.price = "Enter a monthly rent of at least $100";
-    if (!form.area || Number(form.area) < 100) e.area = "Enter the floor area in ft²";
+    if (!form.price || Number(form.price) < 10000) e.price = "Enter a monthly rent of at least ₦10,000";
+    if (!form.area || Number(form.area) < 10) e.area = "Enter the floor area in m²";
     if (form.description.trim().length < 40) e.description = "Write at least 40 characters so renters know what to expect";
     if (form.images.length === 0) e.images = "Select at least one photo";
     setErrors(e);
@@ -147,7 +132,7 @@ export function PropertyForm({ property }: { property?: Property }) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label className="label" htmlFor="pf-title">Listing title</label>
-                  <input id="pf-title" placeholder="e.g. Bright 2-bed loft with skyline views" className="input" {...input("title")} />
+                  <input id="pf-title" placeholder="e.g. Serviced 2-bedroom flat in a gated estate" className="input" {...input("title")} />
                   {err("title")}
                 </div>
                 <div>
@@ -157,8 +142,8 @@ export function PropertyForm({ property }: { property?: Property }) {
                   </select>
                 </div>
                 <div>
-                  <label className="label" htmlFor="pf-price">Monthly rent (USD)</label>
-                  <input id="pf-price" type="number" min={0} placeholder="2500" className="input" {...input("price")} />
+                  <label className="label" htmlFor="pf-price">Monthly rent (₦)</label>
+                  <input id="pf-price" type="number" min={0} placeholder="350000" className="input" {...input("price")} />
                   {err("price")}
                 </div>
                 <div>
@@ -169,12 +154,12 @@ export function PropertyForm({ property }: { property?: Property }) {
                 </div>
                 <div>
                   <label className="label" htmlFor="pf-nb">Neighborhood</label>
-                  <input id="pf-nb" placeholder="e.g. Downtown" className="input" {...input("neighborhood")} />
+                  <input id="pf-nb" placeholder="e.g. Lekki Phase 1" className="input" {...input("neighborhood")} />
                   {err("neighborhood")}
                 </div>
                 <div className="sm:col-span-2">
                   <label className="label" htmlFor="pf-addr">Street address</label>
-                  <input id="pf-addr" placeholder="123 Main St, Austin, TX" className="input" {...input("address")} />
+                  <input id="pf-addr" placeholder="12 Admiralty Way, Lekki, Lagos" className="input" {...input("address")} />
                   {err("address")}
                 </div>
               </div>
@@ -184,7 +169,7 @@ export function PropertyForm({ property }: { property?: Property }) {
                 <div>
                   <label className="label" htmlFor="pf-beds">Bedrooms</label>
                   <select id="pf-beds" value={form.bedrooms} onChange={(e) => set("bedrooms", e.target.value)} className="input">
-                    {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n === 0 ? "Studio" : n}</option>)}
+                    {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n === 0 ? "Self-contain" : n}</option>)}
                   </select>
                 </div>
                 <div>
@@ -194,13 +179,13 @@ export function PropertyForm({ property }: { property?: Property }) {
                   </select>
                 </div>
                 <div>
-                  <label className="label" htmlFor="pf-area">Area (ft²)</label>
-                  <input id="pf-area" type="number" min={0} placeholder="950" className="input" {...input("area")} />
+                  <label className="label" htmlFor="pf-area">Area (m²)</label>
+                  <input id="pf-area" type="number" min={0} placeholder="120" className="input" {...input("area")} />
                   {err("area")}
                 </div>
                 <div className="sm:col-span-3">
                   <label className="label" htmlFor="pf-desc">Description</label>
-                  <textarea id="pf-desc" rows={5} value={form.description} onChange={(e) => set("description", e.target.value)} placeholder="Describe the space, light, finishes and neighborhood…" className="input resize-none" />
+                  <textarea id="pf-desc" rows={5} value={form.description} onChange={(e) => set("description", e.target.value)} placeholder="Describe the space, power and water situation, finishes and the area…" className="input resize-none" />
                   <div className="flex justify-between">
                     {err("description") ?? <span />}
                     <span className="mt-1 text-xs text-muted">{form.description.length} characters</span>
@@ -282,7 +267,7 @@ export function PropertyForm({ property }: { property?: Property }) {
             <p className="text-xs text-muted">Preview</p>
             <p className="mt-1 font-semibold">{form.title || "Untitled listing"}</p>
             <p className="text-sm text-muted">{form.neighborhood || "Neighborhood"}, {form.city}</p>
-            <p className="mt-3 text-lg font-semibold">{form.price ? `$${Number(form.price).toLocaleString()}` : "$—"} <span className="text-sm font-normal text-muted">/ month</span></p>
+            <p className="mt-3 text-lg font-semibold">{form.price ? formatPrice(Number(form.price)) : "₦—"} <span className="text-sm font-normal text-muted">/ month</span></p>
           </div>
         </div>
         <Panel title="Publishing">

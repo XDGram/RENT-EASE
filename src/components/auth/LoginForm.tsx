@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { RoleToggle } from "./RoleToggle";
 import { useStore } from "@/lib/store";
 import type { Role } from "@/lib/types";
+import { DEMO_LANDLORD_NAME, DEMO_TENANT_NAME } from "@/lib/data";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -29,7 +30,7 @@ export function LoginForm() {
     if (Object.keys(errs).length) return;
     setLoading(true);
     setTimeout(() => {
-      const name = role === "landlord" ? "Michael Bennett" : "Amara Johnson";
+      const name = role === "landlord" ? DEMO_LANDLORD_NAME : DEMO_TENANT_NAME;
       login({ name, email, role });
       toast(`Welcome back, ${name.split(" ")[0]}!`);
       router.push(role === "landlord" ? "/dashboard/landlord" : "/dashboard/tenant");
@@ -37,7 +38,7 @@ export function LoginForm() {
   };
 
   const fillDemo = () => {
-    setEmail(role === "landlord" ? "michael@rentease.demo" : "amara@rentease.demo");
+    setEmail(role === "landlord" ? "babatunde@rentease.demo" : "adaeze@rentease.demo");
     setPassword("demo1234");
     setErrors({});
   };

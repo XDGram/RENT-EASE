@@ -10,7 +10,7 @@ import { PageHeader, StatusBadge } from "@/components/dashboard/ui";
 import { EmptyState } from "@/components/EmptyState";
 import { Modal } from "@/components/Modal";
 
-const CATEGORIES: MaintenanceRequest["category"][] = ["Plumbing", "Electrical", "Appliance", "Heating & cooling", "Noise complaint", "Other"];
+const CATEGORIES: MaintenanceRequest["category"][] = ["Plumbing", "Electrical", "Water supply", "Appliance", "Security", "Noise complaint", "Other"];
 const PRIORITIES: MaintenancePriority[] = ["Low", "Medium", "High"];
 
 export default function MaintenancePage() {
@@ -117,7 +117,7 @@ export default function MaintenancePage() {
             </div>
             <div>
               <label className="label" htmlFor="m-title">Title</label>
-              <input id="m-title" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g. Bathroom light flickering" className="input" />
+              <input id="m-title" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g. Generator not coming on" className="input" />
               {errors.title && <p className="mt-1 text-xs text-red-500">{errors.title}</p>}
             </div>
             <div>

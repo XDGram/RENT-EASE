@@ -1,6 +1,6 @@
 # RentEase — Frontend Prototype
 
-A polished, fully responsive frontend demo of **RentEase**, a rental platform connecting landlords with people looking for apartments.
+A polished, fully responsive frontend demo of **RentEase**, a Nigerian rental platform connecting landlords with people looking for homes in Lagos, Abuja, Port Harcourt and Ibadan. Prices are in Naira (₦, monthly rent), with Nigerian property types (self-contain, mini flat, flat, terrace, duplex, penthouse) and amenities (24/7 power, borehole water, BQ, prepaid meter…).
 Frontend only: no backend, database, auth, payments or third-party services. All data is mock data held in React state and persisted to `localStorage`.
 
 ## Run locally
@@ -41,6 +41,6 @@ src/
 
 ## Notes
 
-- Tenant and landlord dashboards share one store, so actions connect: a tenant's application, message or maintenance request shows up in the landlord dashboard (demo landlord: Michael Bennett), and new listings appear in the marketplace.
+- Tenant and landlord dashboards share one store, so actions connect: a tenant's application, message or maintenance request shows up in the landlord dashboard (demo landlord: Babatunde Adeyemi, demo tenant: Adaeze Nwosu), and new listings appear in the marketplace.
 - Reset everything from **Tenant dashboard → Profile settings → Reset demo data**.
-- Property photos are loaded from Unsplash, so an internet connection is needed for images.
+- Property and profile photos are loaded from Unsplash (several building photos were taken in Lagos), so an internet connection is needed for images.

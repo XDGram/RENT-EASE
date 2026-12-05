@@ -9,7 +9,7 @@ import { PageHeader, Panel, StatCard, StatusBadge } from "@/components/dashboard
 import { Modal } from "@/components/Modal";
 
 const METHODS = [
-  { id: "card", label: "Visa •••• 4242", icon: CreditCard },
+  { id: "card", label: "Debit card •••• 4242", icon: CreditCard },
   { id: "bank", label: "Bank transfer", icon: Landmark },
 ];
 

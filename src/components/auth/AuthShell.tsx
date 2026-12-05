@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { Logo } from "../Logo";
-import { AVATARS, img } from "@/lib/data";
+import { AUTH_IMAGE, AVATARS } from "@/lib/data";
 
 export function AuthShell({ children, title, subtitle }: { children: React.ReactNode; title: React.ReactNode; subtitle: string }) {
   return (
@@ -16,7 +16,7 @@ export function AuthShell({ children, title, subtitle }: { children: React.React
         <p className="text-center text-xs text-faint">Demo only — no real account is created and no data leaves your browser.</p>
       </div>
       <div className="relative m-3 hidden overflow-hidden rounded-[40px] lg:block">
-        <Image src={img("photo-1600596542815-ffad4c1539a9", 1600)} alt="Modern home" fill priority sizes="50vw" className="object-cover" />
+        <Image src={AUTH_IMAGE} alt="Modern terrace duplex in Lagos" fill priority sizes="50vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
         <div className="absolute inset-x-10 bottom-10 rounded-[28px] bg-white/15 p-7 text-white backdrop-blur-xl">
           <div className="flex gap-0.5">
@@ -25,13 +25,13 @@ export function AuthShell({ children, title, subtitle }: { children: React.React
             ))}
           </div>
           <p className="mt-3 text-lg leading-relaxed">
-            “I found my apartment in four days and booked the inspection straight from my phone.”
+            “I found my flat in four days — no agent wahala — and booked the inspection straight from my phone.”
           </p>
           <div className="mt-5 flex items-center gap-3">
             <Image src={AVATARS.f2} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
             <div className="text-sm">
-              <p className="font-medium">Amara Johnson</p>
-              <p className="text-white/70">Tenant in Austin</p>
+              <p className="font-medium">Adaeze Nwosu</p>
+              <p className="text-white/70">Tenant in Yaba, Lagos</p>
             </div>
           </div>
         </div>

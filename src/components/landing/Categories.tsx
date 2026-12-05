@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CATEGORY_IMAGES, PROPERTY_TYPES } from "@/lib/data";
+import { CATEGORY_IMAGES, PROPERTY_TYPES, TYPE_PLURALS } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { Reveal } from "../Reveal";
 
@@ -18,7 +18,7 @@ export function Categories() {
             A space for <span className="text-muted">every lifestyle</span>
           </h2>
         </div>
-        <p className="max-w-sm text-sm text-muted">From compact city studios to family townhouses and penthouses with a view.</p>
+        <p className="max-w-sm text-sm text-muted">From a self-contain near campus to a family duplex with a BQ or a penthouse on the Island.</p>
       </Reveal>
       <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
         {PROPERTY_TYPES.map((t, i) => {
@@ -33,7 +33,7 @@ export function Categories() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-white sm:inset-x-6 sm:bottom-6">
                   <div>
-                    <h3 className="text-lg font-medium sm:text-2xl">{t}s</h3>
+                    <h3 className="text-lg font-medium sm:text-2xl">{TYPE_PLURALS[t]}</h3>
                     <p className="text-xs text-white/75 sm:text-sm">{count} available</p>
                   </div>
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-white/20 backdrop-blur transition group-hover:bg-brand">

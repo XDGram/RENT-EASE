@@ -58,7 +58,7 @@ export function PropertyCard({ property, className, priority }: { property: Prop
             <Bath className="h-4 w-4 text-muted" /> {p.bathrooms} bath
           </span>
           <span className="flex items-center gap-1.5">
-            <Maximize2 className="h-3.5 w-3.5 text-muted" /> {p.area.toLocaleString()} ft²
+            <Maximize2 className="h-3.5 w-3.5 text-muted" /> {p.area.toLocaleString()} m²
           </span>
         </div>
       </div>

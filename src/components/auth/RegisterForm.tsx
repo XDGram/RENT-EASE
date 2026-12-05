@@ -53,7 +53,7 @@ export function RegisterForm() {
       <RoleToggle value={role} onChange={setRole} />
       <div>
         <label className="label" htmlFor="name">Full name</label>
-        <input id="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Jane Doe" className="input" />
+        <input id="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Chidi Okeke" className="input" />
         {errors.name && <p className="mt-1.5 text-xs text-red-500">{errors.name}</p>}
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -64,7 +64,7 @@ export function RegisterForm() {
         </div>
         <div>
           <label className="label" htmlFor="phone">Phone <span className="normal-case tracking-normal text-faint">(optional)</span></label>
-          <input id="phone" type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+1 555 000 0000" className="input" />
+          <input id="phone" type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+234 803 000 0000" className="input" />
           {errors.phone && <p className="mt-1.5 text-xs text-red-500">{errors.phone}</p>}
         </div>
       </div>

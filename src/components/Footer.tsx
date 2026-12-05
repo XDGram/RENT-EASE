@@ -43,8 +43,8 @@ export function Footer() {
             transparent applications and stress-free management.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm text-white/70">
-            <li className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-brand" /> 500 Congress Ave, Austin, TX</li>
-            <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-brand" /> +1 (800) 555-0199</li>
+            <li className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-brand" /> 14 Admiralty Way, Lekki Phase 1, Lagos</li>
+            <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-brand" /> +234 700 555 0199</li>
             <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-brand" /> hello@rentease.demo</li>
           </ul>
         </div>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Building2, DollarSign, FileText, Percent, Plus, Wrench } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { CURRENT_LANDLORD_ID, landlordTenants, monthlyIncome } from "@/lib/data";
+import { CURRENT_LANDLORD_ID, DEMO_LANDLORD_NAME, landlordTenants, monthlyIncome } from "@/lib/data";
 import { formatPrice, timeAgo } from "@/lib/utils";
 import { PageHeader, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 import { IncomeChart } from "@/components/dashboard/IncomeChart";
@@ -21,7 +21,7 @@ export default function LandlordOverview() {
   const occupancy = listed ? Math.round((occupied / listed) * 100) : 0;
   const monthly = landlordTenants.filter((t) => ids.has(t.propertyId)).reduce((s, t) => s + t.rent, 0);
   const ytd = monthlyIncome.reduce((s, m) => s + m.amount, 0);
-  const firstName = (user?.role === "landlord" ? user.name : "Michael Bennett").split(" ")[0];
+  const firstName = (user?.role === "landlord" ? user.name : DEMO_LANDLORD_NAME).split(" ")[0];
 
   return (
     <>
