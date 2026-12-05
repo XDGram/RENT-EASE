@@ -21,6 +21,7 @@ Read these as needed (paths relative to this skill's directory):
 | `references/techniques.md` | While building scenes (Remotion recipes) |
 | `references/production-pipeline.md` | Planning and running a production |
 | `references/qc-checklist.md` | Before showing any render |
+| `references/voiceover.md` | Any voiceover/speech: ai33.pro TTS (default voice Bella), `scripts/tts.sh` |
 | `scripts/analyze_video.sh` | probe + every frame + numbered contact sheets + cut detection |
 | `scripts/keyframe.sh` | full-res frames by number |
 | `scripts/sample_colors.py` | measured colours |
