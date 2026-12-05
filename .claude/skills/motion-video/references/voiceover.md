@@ -28,3 +28,12 @@ Use whenever the user asks for a voiceover or speech.
 Generate each clause as its own file, measure durations with ffprobe (or transcribe with
 `analyze_audio.py --transcribe` for word times), then drive the Remotion timeline from those
 times. Leave 0.2–0.5 s gaps between clauses and 1.5–3 s breaths between sections.
+
+## Project voice choices
+- RentEase promo film: **Sarah** `elevenlabs_EXAVITQu4vr4xnSDxMaL` (American, warm, reassuring) —
+  chosen over Lily (British, velvety) and Bella for emotional narration. Run with
+  `VOICE=elevenlabs_EXAVITQu4vr4xnSDxMaL bash scripts/tts.sh …`.
+- Other female options in the account: Lily `elevenlabs_pFZP5JQG7iQjIQuC4Bku`,
+  Matilda `elevenlabs_XrExE9yKIg1WjnnlVkGX`, Alice (British) `elevenlabs_Xb7hH8MSUJpSbSDYk0k2`,
+  Jessica `elevenlabs_cgSgspJ2msm6clMCkdW9`, Laura `elevenlabs_FGY2WhTYpPnrIDTdsKH5`.
+- Voice list endpoint: `GET https://api.ai33.pro/v3/voices?provider=elevenlabs` (same header).
