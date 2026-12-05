@@ -6,35 +6,33 @@
   "segments": [
    {
     "film": [
-     0.25,
-     21.0
+     0.05,
+     5.0
     ],
     "song_start": 0.0,
-    "note": "song from 0:00, instruments only"
+    "note": "instrumental opening of the song (the intro sound)"
    }
   ],
-  "vocal_layer": {
-   "file": "public/audio/music0_vocals.wav",
-   "film_offset": 0.25,
-   "enter": [
-    8.1,
-    8.25
-   ],
-   "note": "artist's voice enters in the song's own vocal gap, landing in the VO breath after 'simple' (song 7.9s)"
+  "full_song": {
+   "file": "public/audio/music_orig_0-30.wav",
+   "film_start": 5.0,
+   "song_start": 0.0,
+   "xfade": 0.25,
+   "note": "artist's voice from its very first word at film 5.0 s"
   },
   "fade_in": [
-   0.25,
-   0.45
+   0.05,
+   0.3
   ],
   "fade_out": [
    19.8,
    21.0
   ],
-  "bed_db": -2,
-  "duck_db": -8,
+  "bed_db": 0,
+  "duck_db": -11,
   "intro_boost": [
-   8.1,
-   6
+   5.0,
+   5
   ]
  },
  "vo": {
@@ -50,40 +48,178 @@
  },
  "sfx": [
   [
+   0.05,
+   "shimmer",
+   -17,
+   "opening: title flickers in"
+  ],
+  [
+   0.15,
+   "tick",
+   -16,
+   "letters flicker"
+  ],
+  [
+   0.32,
+   "tick",
+   -18,
+   "letters flicker"
+  ],
+  [
+   0.52,
+   "tick",
+   -17,
+   "collage card swap"
+  ],
+  [
+   1.2,
+   "tick",
+   -17,
+   "'weeks' card swap"
+  ],
+  [
+   2.0,
+   "pop",
+   -19,
+   "phone/missed-call card pops (frustration)"
+  ],
+  [
+   2.55,
+   "pop",
+   -19,
+   "'hidden fees' chip pops"
+  ],
+  [
+   3.1,
+   "pop",
+   -18,
+   "fee chip pops"
+  ],
+  [
+   2.4,
+   "pulse_riser",
+   -13,
+   "tension builds under 'endless calls, hidden fees'"
+  ],
+  [
+   4.75,
+   "whoosh",
+   -15,
+   "push into the next world as the song's singer comes in"
+  ],
+  [
+   5.52,
+   "hit",
+   -11,
+   "'fight.' giant type slams"
+  ],
+  [
+   6.3,
+   "sub_drop",
+   -12,
+   "everything clears for 'So, we made it simple' (relief)"
+  ],
+  [
+   7.1,
+   "shimmer",
+   -16,
+   "'simple.' resolves"
+  ],
+  [
    7.7,
    "whoosh",
+   -15,
+   "push-through into the app"
+  ],
+  [
+   8.3,
+   "pop",
+   -19,
+   "UI card lifts"
+  ],
+  [
+   8.48,
+   "pop",
+   -20,
+   "UI card lifts"
+  ],
+  [
+   8.66,
+   "pop",
+   -20,
+   "UI card lifts"
+  ],
+  [
+   8.84,
+   "pop",
+   -21,
+   "UI card lifts"
+  ],
+  [
+   9.2,
+   "tick",
    -17,
-   "push-through into the app reveal"
+   "'Verified homes' badge"
   ],
   [
-   8.35,
-   "pop",
-   -22,
-   "UI card 1 lifts"
+   10.3,
+   "tick",
+   -17,
+   "'Real prices' number"
   ],
   [
-   8.55,
-   "pop",
-   -23,
-   "UI card 2"
-  ],
-  [
-   8.75,
-   "pop",
-   -24,
-   "UI card 3"
+   11.3,
+   "tick",
+   -17,
+   "'No surprises' check"
   ],
   [
    12.45,
    "whoosh",
-   -19,
-   "transition into 'Because\u2026'"
+   -16,
+   "transition into 'Because\u2026' (emotional turn)"
   ],
   [
-   16.1,
+   14.9,
    "shimmer",
-   -19,
-   "logo resolves"
+   -15,
+   "'it's where life begins' warm reveal"
+  ],
+  [
+   15.95,
+   "zip_up",
+   -17,
+   "house icon opens into the logo"
+  ],
+  [
+   16.15,
+   "hit",
+   -15,
+   "logo lands"
+  ],
+  [
+   16.2,
+   "shimmer",
+   -17,
+   "logo sparkle"
+  ],
+  [
+   17.2,
+   "type",
+   -18,
+   "tagline types"
+  ],
+  [
+   17.45,
+   "type",
+   -18,
+   "tagline types"
+  ],
+  [
+   17.8,
+   "type",
+   -18,
+   "tagline types"
   ]
  ]
 }

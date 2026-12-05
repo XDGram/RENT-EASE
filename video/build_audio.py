@@ -30,6 +30,11 @@ for s in m["segments"]:
     seg[:xf] *= np.linspace(0, 1, xf)[:, None]; seg[-xf:] *= np.linspace(1, 0, xf)[:, None]
     place(mus, seg, a)
 tt = np.arange(L) / SR
+if "full_song" in m:
+    fs = m["full_song"]; fx = ld(fs["file"])[int(fs["song_start"] * SR):]; xfn = int(fs["xfade"] * SR)
+    fx = fx.copy(); fx[:xfn] *= np.linspace(0, 1, xfn)[:, None]
+    i5 = int(fs["film_start"] * SR); mus[i5:i5 + xfn] *= np.linspace(1, 0, xfn)[:, None]; mus[i5 + xfn:] = 0
+    place(mus, fx, fs["film_start"])
 if "intro_boost" in m:
     tb, gdb = m["intro_boost"]; mus *= np.where(tt < tb, db(gdb), 1.0)[:, None]
 if "vocal_layer" in m:
