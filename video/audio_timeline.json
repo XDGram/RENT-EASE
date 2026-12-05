@@ -1,19 +1,77 @@
 {
-  "length": 21.0,
-  "music": {
-    "file": "public/audio/music_inst_28-72.wav", "file_start": 28.0, "bpm": 105.3,
-    "segments": [
-      {"film": [0.0, 8.075], "song_start": 30.81, "note": "pre-drop build, beat kicks at film 1.24 (song 32.05) on 'weeks'"},
-      {"film": [8.075, 21.0], "song_start": 52.92, "note": "main section with bass, cut exactly 3 bars after the kick; lands in the breath after 'simple'"}
+ "length": 21.0,
+ "music": {
+  "file": "public/audio/music_inst_48-76.wav",
+  "file_start": 48.0,
+  "bpm": 105.3,
+  "segments": [
+   {
+    "film": [
+     0.0,
+     21.0
     ],
-    "fade_in": [0.0, 0.5], "fade_out": [19.4, 21.0], "bed_db": -8, "duck_db": -8
-  },
-  "vo": {"file": "public/vo/take/matilda_full.mp3", "voice": "Matilda elevenlabs_XrExE9yKIg1WjnnlVkGX",
-         "start": 0.0, "gaps": [[7.55, 1.15]]},
-  "sfx": [
-    [7.70, "whoosh", -17, "push-through into the app reveal"],
-    [8.35, "pop", -22, "UI card 1 lifts"], [8.55, "pop", -23, "UI card 2"], [8.75, "pop", -24, "UI card 3"],
-    [12.45, "whoosh", -19, "transition into 'Because…'"],
-    [16.10, "shimmer", -19, "logo resolves"]
+    "song_start": 51.68,
+    "note": "song's own lead-in bar (51.68-52.92), main section with drums + bass kicks at film 1.24 on 'weeks' and runs continuously"
+   }
+  ],
+  "fade_in": [
+   0.0,
+   0.35
+  ],
+  "fade_out": [
+   19.6,
+   21.0
+  ],
+  "bed_db": -3,
+  "duck_db": -6
+ },
+ "vo": {
+  "file": "public/vo/take/matilda_full.mp3",
+  "voice": "Matilda elevenlabs_XrExE9yKIg1WjnnlVkGX",
+  "start": 0.0,
+  "gaps": [
+   [
+    7.55,
+    1.15
+   ]
   ]
+ },
+ "sfx": [
+  [
+   7.7,
+   "whoosh",
+   -17,
+   "push-through into the app reveal"
+  ],
+  [
+   8.35,
+   "pop",
+   -22,
+   "UI card 1 lifts"
+  ],
+  [
+   8.55,
+   "pop",
+   -23,
+   "UI card 2"
+  ],
+  [
+   8.75,
+   "pop",
+   -24,
+   "UI card 3"
+  ],
+  [
+   12.45,
+   "whoosh",
+   -19,
+   "transition into 'Because\u2026'"
+  ],
+  [
+   16.1,
+   "shimmer",
+   -19,
+   "logo resolves"
+  ]
+ ]
 }
