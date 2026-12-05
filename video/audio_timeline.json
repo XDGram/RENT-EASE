@@ -1,29 +1,28 @@
 {
  "length": 21.0,
  "music": {
-  "file": "public/audio/music_inst_48-76.wav",
-  "file_start": 48.0,
-  "bpm": 105.3,
+  "file": "public/audio/music_orig_0-30.wav",
+  "file_start": 0.0,
   "segments": [
    {
     "film": [
-     0.0,
+     0.25,
      21.0
     ],
-    "song_start": 51.68,
-    "note": "song's own lead-in bar (51.68-52.92), main section with drums + bass kicks at film 1.24 on 'weeks' and runs continuously"
+    "song_start": 0.0,
+    "note": "original song from its very beginning (hook 'I will be your shield'), vocals kept"
    }
   ],
   "fade_in": [
-   0.0,
-   0.35
+   0.25,
+   0.45
   ],
   "fade_out": [
-   19.6,
+   19.8,
    21.0
   ],
-  "bed_db": -3,
-  "duck_db": -6
+  "bed_db": -2,
+  "duck_db": -8
  },
  "vo": {
   "file": "public/vo/take/matilda_full.mp3",
