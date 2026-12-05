@@ -30,6 +30,12 @@ for s in m["segments"]:
     seg[:xf] *= np.linspace(0, 1, xf)[:, None]; seg[-xf:] *= np.linspace(1, 0, xf)[:, None]
     place(mus, seg, a)
 tt = np.arange(L) / SR
+if "intro_boost" in m:
+    tb, gdb = m["intro_boost"]; mus *= np.where(tt < tb, db(gdb), 1.0)[:, None]
+if "vocal_layer" in m:
+    vl = m["vocal_layer"]; vx = ld(vl["file"]); a, b = vl["enter"]
+    vtr = np.zeros((L, 2)); place(vtr, vx, vl["film_offset"])
+    vtr *= np.clip((tt - a) / (b - a), 0, 1)[:, None]; mus += vtr
 a, b = m["fade_in"]; g = np.clip((tt - a) / max(b - a, 1e-3), 0, 1)
 a, b = m["fade_out"]; g *= np.clip((b - tt) / (b - a), 0, 1) ** 1.3
 mus *= (g * db(m["bed_db"]) * db(m["duck_db"] * duck))[:, None]

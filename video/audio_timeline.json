@@ -1,7 +1,7 @@
 {
  "length": 21.0,
  "music": {
-  "file": "public/audio/music_orig_0-30.wav",
+  "file": "public/audio/music0_inst.wav",
   "file_start": 0.0,
   "segments": [
    {
@@ -10,9 +10,18 @@
      21.0
     ],
     "song_start": 0.0,
-    "note": "original song from its very beginning (hook 'I will be your shield'), vocals kept"
+    "note": "song from 0:00, instruments only"
    }
   ],
+  "vocal_layer": {
+   "file": "public/audio/music0_vocals.wav",
+   "film_offset": 0.25,
+   "enter": [
+    8.1,
+    8.25
+   ],
+   "note": "artist's voice enters in the song's own vocal gap, landing in the VO breath after 'simple' (song 7.9s)"
+  },
   "fade_in": [
    0.25,
    0.45
@@ -22,7 +31,11 @@
    21.0
   ],
   "bed_db": -2,
-  "duck_db": -8
+  "duck_db": -8,
+  "intro_boost": [
+   8.1,
+   6
+  ]
  },
  "vo": {
   "file": "public/vo/take/matilda_full.mp3",
